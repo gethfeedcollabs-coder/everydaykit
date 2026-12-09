@@ -1921,8 +1921,8 @@ a.card:hover .tool-card__arrow {
 
 .home .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr);
+  gap: 56px;
   align-items: center;
   text-align: left;
   padding: 56px 0 28px;
@@ -2115,16 +2115,52 @@ a.card:hover .tool-card__arrow {
   }
 }
 
-@media (max-width: 960px) {
+/* Below 1100px the hero stacks and everything is centred */
+@media (max-width: 1100px) {
   .home .hero {
     grid-template-columns: 1fr;
     gap: 28px;
-    padding-top: 36px;
+    padding-top: 40px;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero__brand,
+  .hero__trust,
+  .home .hero__quick {
+    justify-content: center;
+  }
+
+  .home .hero__title {
+    max-width: none;
+  }
+
+  .hero__pitch {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home .hero .search {
+    width: 100%;
+    margin: 0 auto;
   }
 
   .quick {
     transform: none;
-    max-width: 520px;
+    width: 100%;
+    max-width: 620px;
+    text-align: left;
+  }
+
+  .pills {
+    justify-content: safe center;
   }
 }
 
@@ -2418,5 +2454,14 @@ a.card:hover .tool-card__arrow {
 
   .cat-section__head {
     flex-wrap: wrap;
+  }
+}
+
+/* Category pills wrap onto two lines on wider screens instead of scrolling */
+@media (min-width: 721px) {
+  .pills {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
   }
 }

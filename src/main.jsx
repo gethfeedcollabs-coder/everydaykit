@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
 import { RouterProvider, normalizePath } from './lib/router.jsx';
 import { matchRoute } from './routes.js';
+import '@fontsource-variable/inter';
 import './styles/global.css';
 
 const root = document.getElementById('root');

@@ -3,7 +3,8 @@ import SearchCombobox from '../components/SearchCombobox.jsx';
 import { ToolGrid, ToolRow } from '../components/Cards.jsx';
 import AdSlot from '../components/AdSlot.jsx';
 import { categories, categoryStyle } from '../data/categories.js';
-import { getTool, popularTools, toolsInCategory } from '../data/tools.js';
+import { getTool, popularTools, tools, toolsInCategory } from '../data/tools.js';
+import QuickAnswer from '../components/QuickAnswer.jsx';
 import { Icon } from '../lib/icons.jsx';
 import { Link } from '../lib/router.jsx';
 import { clearRecent, useMyTools } from '../lib/myTools.js';
@@ -60,35 +61,36 @@ export default function Home() {
 
   return (
     <div className="container home">
-      <aside className="home__side" aria-label="Categories">
-        <p className="home__side-title">Categories</p>
-        <nav>
-          {categories.map((c) => {
-            const n = toolsInCategory(c.slug).length;
-            return (
-              <Link key={c.slug} to={`/categories/${c.slug}/`} className="side-link" style={categoryStyle(c.slug)}>
-                <span className="side-link__dot" aria-hidden="true" />
-                <span className="side-link__name">{c.name}</span>
-                <span className="side-link__count">{n || 'Soon'}</span>
-              </Link>
-            );
-          })}
-        </nav>
-      </aside>
-
       <div className="home__main">
         <section className="hero">
-          <p className="hero__eyebrow">Free · No sign-up · Runs in your browser</p>
-          <h1 className="hero__title">What do you need help with?</h1>
-          <p className="hero__subtitle">Simple tools for life's little problems.</p>
-          <SearchCombobox variant="hero" />
-          <div className="hero__quick" aria-label="Popular searches">
-            {QUICK.map((q) => (
-              <Link key={q} to={`/tools/?q=${encodeURIComponent(q)}`} className="hero__quick-link">
-                {q}
-              </Link>
-            ))}
+          <div className="hero__text">
+            <p className="hero__brand">
+              EverydayKit.
+              <span className="hero__badge">Free forever</span>
+            </p>
+            <h1 className="hero__title">
+              What do you <span className="hero__mark">need help</span> with?
+            </h1>
+            <p className="hero__subtitle">Simple tools for life's little problems.</p>
+            <p className="hero__pitch">
+              Money. Home. Dates. Travel. Photos. <strong>Worked out right in your browser</strong>, so nothing you type ever
+              leaves your device.
+            </p>
+            <div className="hero__trust">
+              <span className="hero__live" aria-hidden="true" /> Runs in your browser
+              <span className="hero__sep" aria-hidden="true">·</span> {tools.length} free tools
+              <span className="hero__sep" aria-hidden="true">·</span> No sign-up
+            </div>
+            <SearchCombobox variant="hero" />
+            <div className="hero__quick" aria-label="Popular searches">
+              {QUICK.map((q) => (
+                <Link key={q} to={`/tools/?q=${encodeURIComponent(q)}`} className="hero__quick-link">
+                  {q}
+                </Link>
+              ))}
+            </div>
           </div>
+          <QuickAnswer />
         </section>
 
         <div className="pills" role="navigation" aria-label="Jump to a category">

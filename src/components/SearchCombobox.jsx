@@ -1,7 +1,7 @@
 import { useId, useMemo, useRef, useState } from 'react';
 import { Search, CornerDownLeft } from 'lucide-react';
 import { tools, popularTools } from '../data/tools.js';
-import { getCategory } from '../data/categories.js';
+import { getCategory, categoryStyle } from '../data/categories.js';
 import { searchTools } from '../lib/search.js';
 import { Icon } from '../lib/icons.jsx';
 import { Link, useRouter } from '../lib/router.jsx';
@@ -111,7 +111,7 @@ export default function SearchCombobox({ variant = 'hero', autoFocus = false, on
                   onMouseEnter={() => setActive(i)}
                   onClick={() => go(tool)}
                 >
-                  <span className="search__option-icon">
+                  <span className="search__option-icon" style={categoryStyle(tool.category)}>
                     <Icon name={tool.icon} size={18} />
                   </span>
                   <span className="search__option-text">

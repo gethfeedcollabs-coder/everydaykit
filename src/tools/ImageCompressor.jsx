@@ -238,7 +238,7 @@ export default function ImageCompressor() {
           {allDone && (
             <section className="result" aria-live="polite" style={{ marginTop: 16 }}>
               <p style={{ margin: 0 }}>
-                Total: {formatBytes(totalBefore)} → <strong style={{ color: 'var(--accent)' }}>{formatBytes(totalAfter)}</strong>
+                Total: {formatBytes(totalBefore)} → <strong style={{ color: 'var(--accent-text)' }}>{formatBytes(totalAfter)}</strong>
                 {totalAfter < totalBefore && ` (${Math.round((1 - totalAfter / totalBefore) * 100)}% smaller)`}
               </p>
             </section>

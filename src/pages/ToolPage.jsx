@@ -3,7 +3,7 @@ import { ShieldCheck } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import { ToolGrid } from '../components/Cards.jsx';
 import AdSlot from '../components/AdSlot.jsx';
-import { getCategory } from '../data/categories.js';
+import { getCategory, categoryStyle } from '../data/categories.js';
 import { getTool } from '../data/tools.js';
 import { toolComponents } from '../tools/index.js';
 import { Icon } from '../lib/icons.jsx';
@@ -23,7 +23,7 @@ export default function ToolPage({ tool }) {
       <Breadcrumbs items={[{ to: `/categories/${category.slug}/`, label: category.name }, { label: tool.name }]} />
 
       <header className="tool-head">
-        <span className="tool-head__icon">
+        <span className="tool-head__icon" style={categoryStyle(tool.category)}>
           <Icon name={tool.icon} size={28} />
         </span>
         <div>

@@ -1,7 +1,7 @@
 import { ToolGrid, CategoryCard } from '../components/Cards.jsx';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import { toolsInCategory } from '../data/tools.js';
-import { categories } from '../data/categories.js';
+import { categories, categoryStyle } from '../data/categories.js';
 import { Icon } from '../lib/icons.jsx';
 import { Link } from '../lib/router.jsx';
 
@@ -11,7 +11,7 @@ export default function CategoryPage({ category }) {
     <div className="container page">
       <Breadcrumbs items={[{ to: '/categories/', label: 'Categories' }, { label: category.name }]} />
       <header className="page__head page__head--icon">
-        <span className="page__icon">
+        <span className="page__icon" style={categoryStyle(category.slug)}>
           <Icon name={category.icon} size={26} />
         </span>
         <div>

@@ -95,7 +95,7 @@ export default function UnitPriceComparison() {
                 <strong>All options cost the same per unit.</strong>
               ) : (
                 <>
-                  <strong style={{ color: 'var(--accent)' }}>{items[r.best].name}</strong> is the best value at{' '}
+                  <strong style={{ color: 'var(--accent-text)' }}>{items[r.best].name}</strong> is the best value at{' '}
                   <strong>{formatMoney(r.results[r.best].unitPrice, currency)}</strong> {per}.
                 </>
               )}

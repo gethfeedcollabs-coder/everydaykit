@@ -2,13 +2,13 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from '../lib/router.jsx';
 import { Icon } from '../lib/icons.jsx';
 import { toolsInCategory } from '../data/tools.js';
-import { getCategory } from '../data/categories.js';
+import { getCategory, categoryStyle } from '../data/categories.js';
 import { plural } from '../lib/format.js';
 
 export function ToolCard({ tool, showCategory = true }) {
   return (
     <Link to={`/tools/${tool.slug}/`} className="card tool-card">
-      <span className="tool-card__icon">
+      <span className="tool-card__icon" style={categoryStyle(tool.category)}>
         <Icon name={tool.icon} size={22} />
       </span>
       <span className="tool-card__body">
@@ -35,7 +35,7 @@ export function CategoryCard({ category }) {
   const count = toolsInCategory(category.slug).length;
   return (
     <Link to={`/categories/${category.slug}/`} className="card category-card">
-      <span className="category-card__icon">
+      <span className="category-card__icon" style={categoryStyle(category.slug)}>
         <Icon name={category.icon} size={22} />
       </span>
       <span className="category-card__name">{category.name}</span>

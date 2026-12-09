@@ -15,7 +15,10 @@ const { render, allPaths } = await import(pathToFileURL(serverEntry).href);
 
 function writePage(urlPath, outFile) {
   const { html, head } = render(urlPath);
-  const page = template.replace('<!--app-head-->', head).replace('<!--app-html-->', html);
+  const page = template
+    .replace('<!--app-head-->', head)
+    .replace('<div id="root">', `<div id="root" data-path="${urlPath}">`)
+    .replace('<!--app-html-->', html);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, page);
 }

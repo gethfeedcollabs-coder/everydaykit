@@ -224,15 +224,32 @@ export function CopyButton({ text, label = 'Copy result' }) {
   );
 }
 
-/** Reset + Copy buttons shown under every tool. */
-export function ToolActions({ onReset, copyText, copyLabel, children }) {
+/** Reset + Copy buttons shown under every tool.
+ *  confirmReset: text shown after the first click, for tools where Reset deletes saved data. */
+export function ToolActions({ onReset, copyText, copyLabel, confirmReset, children }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return undefined;
+    const t = setTimeout(() => setArmed(false), 4000);
+    return () => clearTimeout(t);
+  }, [armed]);
+
+  const reset = () => {
+    if (confirmReset && !armed) {
+      setArmed(true);
+      return;
+    }
+    setArmed(false);
+    onReset();
+  };
+
   return (
     <div className="tool-actions">
       {copyText !== undefined && <CopyButton text={copyText} label={copyLabel} />}
       {children}
-      <button type="button" className="btn btn--ghost" onClick={onReset}>
+      <button type="button" className={`btn btn--ghost${armed ? ' btn--danger' : ''}`} onClick={reset}>
         <RotateCcw size={16} aria-hidden="true" />
-        Reset
+        <span aria-live="polite">{armed ? confirmReset : 'Reset'}</span>
       </button>
     </div>
   );

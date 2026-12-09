@@ -8,7 +8,7 @@ import './styles/global.css';
 const root = document.getElementById('root');
 const app = (
   <StrictMode>
-    <RouterProvider initialPath={window.location.pathname}>
+    <RouterProvider initialPath={window.location.pathname} initialSearch={window.location.search}>
       <App />
     </RouterProvider>
   </StrictMode>

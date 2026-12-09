@@ -255,9 +255,17 @@ kbd {
     display: inline-flex;
   }
 
-  .header__search-text,
   .header__kbd {
     display: none;
+  }
+
+  .header__search-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-width: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
   }
 
   .header__search {
@@ -1801,4 +1809,12 @@ a.card:hover .tool-card__arrow {
   .timesheet td:nth-child(4) {
     grid-row: 2;
   }
+}
+
+.prose p a,
+.prose li a,
+.empty-state a,
+.search__empty a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }

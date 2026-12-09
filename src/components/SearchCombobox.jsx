@@ -4,7 +4,7 @@ import { tools, popularTools } from '../data/tools.js';
 import { getCategory } from '../data/categories.js';
 import { searchTools } from '../lib/search.js';
 import { Icon } from '../lib/icons.jsx';
-import { useRouter } from '../lib/router.jsx';
+import { Link, useRouter } from '../lib/router.jsx';
 
 const categoryName = (slug) => getCategory(slug)?.name ?? '';
 
@@ -126,7 +126,7 @@ export default function SearchCombobox({ variant = 'hero', autoFocus = false, on
             <div className="search__empty" role="status">
               <strong>No tools found for "{trimmed}"</strong>
               <span>
-                Try a simpler word like "price", "date" or "image", or <a href="/suggest/">suggest a tool</a>.
+                Try a simpler word like "price", "date" or "image", or <Link to="/suggest/" onClick={() => onNavigate?.()}>suggest a tool</Link>.
               </span>
             </div>
           )}

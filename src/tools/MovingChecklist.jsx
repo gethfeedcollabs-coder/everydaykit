@@ -95,13 +95,13 @@ export default function MovingChecklist() {
         const stageDone = tasks.filter((t) => done[t.id]).length;
         return (
           <section key={stage.id} className="checklist-stage" aria-labelledby={`stage-${stage.id}`}>
-            <h3 id={`stage-${stage.id}`} className="checklist-stage__title">
+            <h2 id={`stage-${stage.id}`} className="checklist-stage__title">
               <span>{stage.title}</span>
               <span className="muted checklist-stage__meta">
                 {move && `by ${formatDate(toISODate(addDays(move, stage.offset)), { day: 'numeric', month: 'short' })} · `}
                 {stageDone}/{tasks.length}
               </span>
-            </h3>
+            </h2>
             <ul className="checklist">
               {tasks.map((t) => (
                 <li key={t.id} className={done[t.id] ? 'is-done' : ''}>

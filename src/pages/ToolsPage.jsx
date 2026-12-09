@@ -4,17 +4,18 @@ import { ToolGrid } from '../components/Cards.jsx';
 import { tools, toolsInCategory } from '../data/tools.js';
 import { categories, getCategory } from '../data/categories.js';
 import { searchTools } from '../lib/search.js';
-import { Link } from '../lib/router.jsx';
+import { Link, useRouter } from '../lib/router.jsx';
 
 // /tools/ – every tool, grouped by category, with a filter box.
 // /tools/?q=split+bill shows search results (used by search engines and the homepage).
 export default function ToolsPage() {
+  const { search } = useRouter();
   const [query, setQuery] = useState('');
 
+  // Fill the filter box from ?q=... (after the page has loaded, so the pre-built HTML matches).
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get('q');
-    if (q) setQuery(q);
-  }, []);
+    setQuery(new URLSearchParams(search).get('q') || '');
+  }, [search]);
 
   const results = useMemo(
     () => (query.trim() ? searchTools(query, tools, (s) => getCategory(s)?.name ?? '') : null),
@@ -23,6 +24,7 @@ export default function ToolsPage() {
 
   const update = (value) => {
     setQuery(value);
+    if (import.meta.env.VITE_PREVIEW === '1') return;
     const url = value.trim() ? `/tools/?q=${encodeURIComponent(value)}` : '/tools/';
     window.history.replaceState({}, '', url);
   };

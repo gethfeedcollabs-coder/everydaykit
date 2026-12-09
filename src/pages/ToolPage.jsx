@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import { ToolGrid } from '../components/Cards.jsx';
@@ -34,7 +34,13 @@ export default function ToolPage({ tool }) {
 
       <div className="tool-layout">
         <section className="tool-card-main card" aria-label={tool.name}>
-          {ready ? <Widget /> : <div className="tool-loading" aria-hidden="true" />}
+          {ready ? (
+            <Suspense fallback={<div className="tool-loading" aria-hidden="true" />}>
+              <Widget />
+            </Suspense>
+          ) : (
+            <div className="tool-loading" aria-hidden="true" />
+          )}
         </section>
 
         <aside className="tool-side">

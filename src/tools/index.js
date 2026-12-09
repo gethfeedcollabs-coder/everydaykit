@@ -1,21 +1,24 @@
 // Connects each tool's URL slug to its working component.
 // To add a tool: create its component in this folder, add it here,
 // and add its text to src/data/tools.js.
-import DiscountCalculator from './DiscountCalculator.jsx';
-import UnitPriceComparison from './UnitPriceComparison.jsx';
-import TipCalculator from './TipCalculator.jsx';
-import BillSplitter from './BillSplitter.jsx';
-import ElectricityCostCalculator from './ElectricityCostCalculator.jsx';
-import PaintCalculator from './PaintCalculator.jsx';
-import AgeCalculator from './AgeCalculator.jsx';
-import DateDifferenceCalculator from './DateDifferenceCalculator.jsx';
-import CountdownCalculator from './CountdownCalculator.jsx';
-import ReturnDeadlineCalculator from './ReturnDeadlineCalculator.jsx';
-import MovingChecklist from './MovingChecklist.jsx';
-import ExpiryDateTracker from './ExpiryDateTracker.jsx';
-import WorkingHoursCalculator from './WorkingHoursCalculator.jsx';
-import TripBudgetCalculator from './TripBudgetCalculator.jsx';
-import ImageCompressor from './ImageCompressor.jsx';
+// Each tool is loaded only when its page is opened, which keeps the site fast.
+import { lazy } from 'react';
+
+const DiscountCalculator = lazy(() => import('./DiscountCalculator.jsx'));
+const UnitPriceComparison = lazy(() => import('./UnitPriceComparison.jsx'));
+const TipCalculator = lazy(() => import('./TipCalculator.jsx'));
+const BillSplitter = lazy(() => import('./BillSplitter.jsx'));
+const ElectricityCostCalculator = lazy(() => import('./ElectricityCostCalculator.jsx'));
+const PaintCalculator = lazy(() => import('./PaintCalculator.jsx'));
+const AgeCalculator = lazy(() => import('./AgeCalculator.jsx'));
+const DateDifferenceCalculator = lazy(() => import('./DateDifferenceCalculator.jsx'));
+const CountdownCalculator = lazy(() => import('./CountdownCalculator.jsx'));
+const ReturnDeadlineCalculator = lazy(() => import('./ReturnDeadlineCalculator.jsx'));
+const MovingChecklist = lazy(() => import('./MovingChecklist.jsx'));
+const ExpiryDateTracker = lazy(() => import('./ExpiryDateTracker.jsx'));
+const WorkingHoursCalculator = lazy(() => import('./WorkingHoursCalculator.jsx'));
+const TripBudgetCalculator = lazy(() => import('./TripBudgetCalculator.jsx'));
+const ImageCompressor = lazy(() => import('./ImageCompressor.jsx'));
 
 export const toolComponents = {
   'discount-calculator': DiscountCalculator,

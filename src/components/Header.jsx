@@ -54,10 +54,12 @@ export default function Header() {
         </nav>
 
         <div className="header__actions">
-          <button type="button" className="header__search" onClick={() => setSearchOpen(true)} aria-label="Search tools">
+          <button type="button" className="header__search" onClick={() => setSearchOpen(true)}>
             <Search size={16} aria-hidden="true" />
-            <span className="header__search-text">Search</span>
-            <kbd className="header__kbd">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
+            <span className="header__search-text">
+              Search<span className="sr-only"> tools</span>
+            </span>
+            <kbd className="header__kbd" aria-hidden="true">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
           </button>
           <button
             type="button"

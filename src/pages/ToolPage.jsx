@@ -1,0 +1,79 @@
+import { useEffect, useState } from 'react';
+import { ShieldCheck } from 'lucide-react';
+import Breadcrumbs from '../components/Breadcrumbs.jsx';
+import { ToolGrid } from '../components/Cards.jsx';
+import AdSlot from '../components/AdSlot.jsx';
+import { getCategory } from '../data/categories.js';
+import { getTool } from '../data/tools.js';
+import { toolComponents } from '../tools/index.js';
+import { Icon } from '../lib/icons.jsx';
+
+// The shared layout for every tool page: title, the tool itself, how-to, FAQs and related tools.
+export default function ToolPage({ tool }) {
+  const category = getCategory(tool.category);
+  const Widget = toolComponents[tool.slug];
+  const related = tool.related.map(getTool).filter(Boolean);
+
+  // The interactive tool only runs in the browser (it may use today's date or saved data).
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+
+  return (
+    <div className="container page tool-page">
+      <Breadcrumbs items={[{ to: `/categories/${category.slug}/`, label: category.name }, { label: tool.name }]} />
+
+      <header className="tool-head">
+        <span className="tool-head__icon">
+          <Icon name={tool.icon} size={28} />
+        </span>
+        <div>
+          <h1>{tool.name}</h1>
+          <p className="tool-head__intro">{tool.intro}</p>
+        </div>
+      </header>
+
+      <div className="tool-layout">
+        <section className="tool-card-main card" aria-label={tool.name}>
+          {ready ? <Widget /> : <div className="tool-loading" aria-hidden="true" />}
+        </section>
+
+        <aside className="tool-side">
+          <div className="card side-card">
+            <h2>How to use</h2>
+            <ol className="steps">
+              {tool.howTo.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </div>
+          <p className="privacy-note">
+            <ShieldCheck size={16} aria-hidden="true" />
+            Runs in your browser. Nothing you enter is sent to a server.
+          </p>
+          <AdSlot name="tool-side" />
+        </aside>
+      </div>
+
+      <section className="section faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div className="faq__list">
+          {tool.faqs.map((f) => (
+            <details key={f.q} className="faq__item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {related.length > 0 && (
+        <section className="section" aria-labelledby="related-heading">
+          <div className="section__head">
+            <h2 id="related-heading">Related tools</h2>
+          </div>
+          <ToolGrid tools={related} />
+        </section>
+      )}
+    </div>
+  );
+}

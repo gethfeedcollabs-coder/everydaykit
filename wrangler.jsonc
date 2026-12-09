@@ -1,0 +1,10 @@
+// Lets Cloudflare host the built site if the project was created as a Worker.
+// (A Cloudflare "Pages" project ignores this file.)
+{
+  "name": "everydaykit",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

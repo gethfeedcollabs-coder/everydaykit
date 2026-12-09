@@ -86,16 +86,15 @@ From now on, every change pushed to GitHub is published automatically.
 
 ### Step 3. Tell the site its address
 
-Open `src/config.js` and set `SITE_URL` to your real address, for example `https://everydaykit.pages.dev` (no slash at the end). Also set `CONTACT_EMAIL`. Save, and push the change. This keeps the sitemap and search engine links correct.
+`SITE_URL` in `src/config.js` is already set to `https://everydaykit.xyz` (no slash at the end). Check `CONTACT_EMAIL` is an address you can read. If you change anything, save and push. This keeps the sitemap and search engine links correct.
 
 ### Step 4. Add your own domain (when you are ready)
 
 Get the first tools working well before buying a domain.
 
 1. Buy a domain from any registrar (Cloudflare Registrar sells at cost).
-2. In Cloudflare, open your Pages project → **Custom domains** → **Set up a custom domain** and type your domain (for example `everydaykit.com`).
+2. In Cloudflare, open your Pages project → **Custom domains** → **Set up a custom domain** and type your domain (`everydaykit.xyz`).
 3. Follow the on-screen steps. If the domain is on Cloudflare, it is set up for you. If not, Cloudflare tells you which record to add at your registrar.
-4. Update `SITE_URL` in `src/config.js` to the new domain and push.
 
 ### Step 5. Tell Google about the site
 

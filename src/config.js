@@ -3,11 +3,11 @@
 // ─────────────────────────────────────────────────────────────
 
 // Your website address, with no slash at the end.
-// Example: 'https://everydaykit.com'
-export const SITE_URL = 'https://everydaykit.pages.dev';
+// Example: 'https://everydaykit.xyz'
+export const SITE_URL = 'https://everydaykit.xyz';
 
 // The email address shown on the Contact and Suggest a Tool pages.
-export const CONTACT_EMAIL = 'hello@everydaykit.com';
+export const CONTACT_EMAIL = 'hello@everydaykit.xyz';
 
 export const SITE_NAME = 'EverydayKit';
 export const TAGLINE = 'Small tools. Everyday problems. One place.';

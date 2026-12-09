@@ -682,7 +682,7 @@ kbd {
 }
 
 .grid--tools {
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 }
 
 .grid--categories {
@@ -919,7 +919,7 @@ a.card:hover .tool-card__arrow {
 }
 
 .prose {
-  max-width: 760px;
+  max-width: 820px;
 }
 
 .prose h2 {
@@ -1038,7 +1038,6 @@ a.card:hover .tool-card__arrow {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 820px;
 }
 
 .faq__item {
@@ -2264,7 +2263,7 @@ a.card:hover .tool-card__arrow {
 
 .row-list--grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 8px;
 }
 
@@ -2463,5 +2462,110 @@ a.card:hover .tool-card__arrow {
     flex-wrap: wrap;
     justify-content: center;
     overflow: visible;
+  }
+}
+
+/* ───────── Centred, even alignment across the site ───────── */
+.page__head {
+  text-align: center;
+}
+
+.page__head .page__lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page__head--icon {
+  flex-direction: column;
+  align-items: center;
+}
+
+.page__head .filter {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.breadcrumbs ol {
+  justify-content: center;
+}
+
+.home .section__head,
+.tool-page .section__head,
+.page .section__head {
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.home .faq h2,
+.tool-page .faq h2 {
+  text-align: center;
+}
+
+.cat-section__head {
+  flex-direction: column;
+  text-align: center;
+  gap: 8px;
+}
+
+.privacy-block {
+  text-align: center;
+}
+
+.privacy-block li {
+  text-align: left;
+}
+
+.tool-head {
+  justify-content: center;
+}
+
+.tool-head__text {
+  flex: 0 1 820px;
+}
+
+.tool-head h1 {
+  text-align: left;
+}
+
+/* Two even rows of category buttons on wider screens */
+.pills__break {
+  display: none;
+}
+
+@media (min-width: 721px) {
+  .pills__break {
+    display: block;
+    flex-basis: 100%;
+    height: 0;
+  }
+}
+
+.prose {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.empty-state {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Category grid: 4 even columns on desktop, 3 on tablets, 2 on phones */
+.grid--categories {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .grid--categories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .grid--categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

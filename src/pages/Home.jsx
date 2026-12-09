@@ -94,14 +94,15 @@ export default function Home() {
         </section>
 
         <div className="pills" role="navigation" aria-label="Jump to a category">
-          {withTools.map((c) => (
+          {withTools.map((c, i) => [
+            i === Math.ceil(withTools.length / 2) && <span key="break" className="pills__break" aria-hidden="true" />,
             <button key={c.slug} type="button" className="pill" style={categoryStyle(c.slug)} onClick={() => scrollTo(`cat-${c.slug}`)}>
               <span className="pill__icon">
                 <Icon name={c.icon} size={15} />
               </span>
               {c.name}
-            </button>
-          ))}
+            </button>,
+          ])}
         </div>
 
         <div className="panels">
@@ -133,7 +134,7 @@ export default function Home() {
               All tools <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <ToolGrid tools={popularTools().slice(0, 6)} />
+          <ToolGrid tools={popularTools().slice(0, 8)} />
         </section>
 
         <AdSlot name="home-mid" />

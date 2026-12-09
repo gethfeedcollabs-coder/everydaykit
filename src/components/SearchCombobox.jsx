@@ -107,11 +107,12 @@ export default function SearchCombobox({ variant = 'hero', autoFocus = false, on
                   role="option"
                   aria-selected={i === active}
                   className={`search__option${i === active ? ' is-active' : ''}`}
+                  style={categoryStyle(tool.category)}
                   onMouseDown={(e) => e.preventDefault()}
                   onMouseEnter={() => setActive(i)}
                   onClick={() => go(tool)}
                 >
-                  <span className="search__option-icon" style={categoryStyle(tool.category)}>
+                  <span className="search__option-icon">
                     <Icon name={tool.icon} size={18} />
                   </span>
                   <span className="search__option-text">

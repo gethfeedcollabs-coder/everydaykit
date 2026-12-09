@@ -2,56 +2,64 @@
 export const categories = [
   {
     slug: 'shopping-money',
-    color: '#2b8a3e',
+    color: '#0ca678',
+    ink: '#0b2a20',
     name: 'Shopping & Money',
     icon: 'ShoppingCart',
     description: 'Work out discounts, compare prices, tip fairly and split bills.',
   },
   {
     slug: 'home-household',
-    color: '#c2410c',
+    color: '#ff6b35',
+    ink: '#2a1208',
     name: 'Home & Household',
     icon: 'House',
     description: 'Plan home projects and understand what your appliances cost to run.',
   },
   {
     slug: 'time-dates',
-    color: '#6741d9',
+    color: '#7950f2',
+    ink: '#ffffff',
     name: 'Time & Dates',
     icon: 'CalendarDays',
     description: 'Ages, date differences, countdowns and deadlines, done in seconds.',
   },
   {
     slug: 'daily-life',
-    color: '#b86e00',
+    color: '#fab005',
+    ink: '#2b2000',
     name: 'Daily Life',
     icon: 'Sun',
     description: 'Checklists and trackers that keep everyday life running smoothly.',
   },
   {
     slug: 'work-productivity',
-    color: '#1971c2',
+    color: '#228be6',
+    ink: '#ffffff',
     name: 'Work & Productivity',
     icon: 'Briefcase',
     description: 'Track your hours and stay on top of your working week.',
   },
   {
     slug: 'travel',
-    color: '#0c8599',
+    color: '#15aabf',
+    ink: '#062a30',
     name: 'Travel',
     icon: 'Plane',
     description: 'Plan trips and budgets without the spreadsheet.',
   },
   {
     slug: 'files-images',
-    color: '#c2255c',
+    color: '#e64980',
+    ink: '#ffffff',
     name: 'Files & Images',
     icon: 'Image',
     description: 'Shrink and prepare files privately, right in your browser.',
   },
   {
     slug: 'health-fitness',
-    color: '#e03131',
+    color: '#f03e3e',
+    ink: '#ffffff',
     name: 'Health & Fitness',
     icon: 'HeartPulse',
     description: 'Simple helpers for healthier habits. More tools coming soon.',
@@ -60,5 +68,8 @@ export const categories = [
 
 export const getCategory = (slug) => categories.find((c) => c.slug === slug);
 
-// Inline style that gives an icon its category colour.
-export const categoryStyle = (slug) => ({ '--cat': getCategory(slug)?.color });
+// Inline style that gives an element (and everything inside it) its category colours.
+export const categoryStyle = (slug) => {
+  const c = getCategory(slug);
+  return c ? { '--cat': c.color, '--cat-ink': c.ink } : undefined;
+};

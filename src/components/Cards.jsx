@@ -7,8 +7,8 @@ import { plural } from '../lib/format.js';
 
 export function ToolCard({ tool, showCategory = true }) {
   return (
-    <Link to={`/tools/${tool.slug}/`} className="card tool-card">
-      <span className="tool-card__icon" style={categoryStyle(tool.category)}>
+    <Link to={`/tools/${tool.slug}/`} className="card tool-card" style={categoryStyle(tool.category)}>
+      <span className="tool-card__icon">
         <Icon name={tool.icon} size={22} />
       </span>
       <span className="tool-card__body">
@@ -34,8 +34,8 @@ export function ToolGrid({ tools, showCategory }) {
 export function CategoryCard({ category }) {
   const count = toolsInCategory(category.slug).length;
   return (
-    <Link to={`/categories/${category.slug}/`} className="card category-card">
-      <span className="category-card__icon" style={categoryStyle(category.slug)}>
+    <Link to={`/categories/${category.slug}/`} className="card category-card" style={categoryStyle(category.slug)}>
+      <span className="category-card__icon">
         <Icon name={category.icon} size={22} />
       </span>
       <span className="category-card__name">{category.name}</span>

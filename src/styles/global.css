@@ -31,7 +31,7 @@
   --stat-bg: #fbf8f3;
   --input-bg: #ffffff;
   --result-bg: linear-gradient(180deg, rgba(247, 103, 7, 0.07), rgba(247, 103, 7, 0.02));
-  --hero-glow: radial-gradient(640px 280px at 50% 0%, rgba(247, 103, 7, 0.12), transparent 70%);
+  --hero-glow: radial-gradient(420px 240px at 22% 10%, rgba(250, 176, 5, 0.22), transparent 70%), radial-gradient(420px 240px at 50% 0%, rgba(255, 107, 53, 0.18), transparent 70%), radial-gradient(420px 260px at 78% 12%, rgba(121, 80, 242, 0.15), transparent 70%), radial-gradient(380px 220px at 92% 70%, rgba(21, 170, 191, 0.12), transparent 70%), radial-gradient(380px 220px at 8% 75%, rgba(12, 166, 120, 0.12), transparent 70%);
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 10px 30px rgba(60, 40, 20, 0.12);
@@ -69,7 +69,7 @@
     --stat-bg: rgba(0, 0, 0, 0.2);
     --input-bg: #17140f;
     --result-bg: linear-gradient(180deg, rgba(247, 103, 7, 0.1), rgba(247, 103, 7, 0.03));
-    --hero-glow: radial-gradient(640px 280px at 50% 0%, rgba(247, 103, 7, 0.13), transparent 70%);
+    --hero-glow: radial-gradient(420px 240px at 22% 10%, rgba(250, 176, 5, 0.14), transparent 70%), radial-gradient(420px 240px at 50% 0%, rgba(255, 107, 53, 0.14), transparent 70%), radial-gradient(420px 260px at 78% 12%, rgba(121, 80, 242, 0.14), transparent 70%);
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.6);
     --card-shadow: none;
@@ -83,22 +83,33 @@
   box-sizing: border-box;
 }
 
-/* Each category has its own colour (set as --cat on the element). */
+/* Each category has its own bright colour (--cat) and a readable icon colour (--cat-ink).
+   They are set on cards and pages; everything inside picks them up. */
 .search__option-icon,
 .tool-card__icon,
 .category-card__icon,
 .page__icon,
 .tool-head__icon {
-  --cat-fg: var(--cat, var(--accent-text));
+  background: var(--cat, var(--accent)) !important;
+  color: var(--cat-ink, var(--accent-ink)) !important;
+  border: 0 !important;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--cat, var(--accent)) 35%, transparent);
+}
+
+/* Tool and category pages take on their category's colour. */
+.themed {
+  --accent: var(--cat);
+  --accent-hover: color-mix(in srgb, var(--cat) 85%, white);
+  --accent-ink: var(--cat-ink);
+  --accent-text: color-mix(in srgb, var(--cat) 62%, black);
+  --accent-soft: color-mix(in srgb, var(--cat) 14%, transparent);
+  --accent-line: color-mix(in srgb, var(--cat) 50%, transparent);
+  --result-bg: linear-gradient(180deg, color-mix(in srgb, var(--cat) 13%, transparent), color-mix(in srgb, var(--cat) 4%, transparent));
 }
 
 @media (prefers-color-scheme: dark) {
-  .search__option-icon,
-  .tool-card__icon,
-  .category-card__icon,
-  .page__icon,
-  .tool-head__icon {
-    --cat-fg: color-mix(in srgb, var(--cat, #f76707) 62%, white);
+  .themed {
+    --accent-text: color-mix(in srgb, var(--cat) 60%, white);
   }
 }
 
@@ -699,8 +710,8 @@ a.card {
 
 a.card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow);
-  border-color: var(--border-strong);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--cat, var(--accent)) 22%, transparent);
+  border-color: color-mix(in srgb, var(--cat, var(--accent)) 55%, var(--border));
   background: var(--card-hover);
 }
 
@@ -764,7 +775,7 @@ a.card:hover {
 a.card:hover .tool-card__arrow {
   opacity: 1;
   transform: none;
-  color: var(--accent-text);
+  color: var(--cat, var(--accent-text));
 }
 
 .category-card {
@@ -772,6 +783,8 @@ a.card:hover .tool-card__arrow {
   flex-direction: column;
   gap: 4px;
   padding: 18px;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--cat) 20%, var(--card)), var(--card) 72%);
+  border-color: color-mix(in srgb, var(--cat) 28%, var(--border));
 }
 
 .category-card__icon {

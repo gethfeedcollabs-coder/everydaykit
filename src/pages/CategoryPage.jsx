@@ -8,10 +8,10 @@ import { Link } from '../lib/router.jsx';
 export default function CategoryPage({ category }) {
   const list = toolsInCategory(category.slug);
   return (
-    <div className="container page">
+    <div className="container page themed" style={categoryStyle(category.slug)}>
       <Breadcrumbs items={[{ to: '/categories/', label: 'Categories' }, { label: category.name }]} />
       <header className="page__head page__head--icon">
-        <span className="page__icon" style={categoryStyle(category.slug)}>
+        <span className="page__icon">
           <Icon name={category.icon} size={26} />
         </span>
         <div>

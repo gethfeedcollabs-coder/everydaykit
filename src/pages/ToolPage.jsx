@@ -19,11 +19,11 @@ export default function ToolPage({ tool }) {
   useEffect(() => setReady(true), []);
 
   return (
-    <div className="container page tool-page">
+    <div className="container page tool-page themed" style={categoryStyle(tool.category)}>
       <Breadcrumbs items={[{ to: `/categories/${category.slug}/`, label: category.name }, { label: tool.name }]} />
 
       <header className="tool-head">
-        <span className="tool-head__icon" style={categoryStyle(tool.category)}>
+        <span className="tool-head__icon">
           <Icon name={tool.icon} size={28} />
         </span>
         <div>

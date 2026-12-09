@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useState } from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck, Star } from 'lucide-react';
+import { markUsed, toggleFavorite, useMyTools } from '../lib/myTools.js';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import { ToolGrid } from '../components/Cards.jsx';
 import AdSlot from '../components/AdSlot.jsx';
@@ -16,7 +17,12 @@ export default function ToolPage({ tool }) {
 
   // The interactive tool only runs in the browser (it may use today's date or saved data).
   const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
+  useEffect(() => {
+    setReady(true);
+    markUsed(tool.slug);
+  }, [tool.slug]);
+  const { favorites } = useMyTools();
+  const starred = favorites.includes(tool.slug);
 
   return (
     <div className="container page tool-page themed" style={categoryStyle(tool.category)}>
@@ -26,8 +32,20 @@ export default function ToolPage({ tool }) {
         <span className="tool-head__icon">
           <Icon name={tool.icon} size={28} />
         </span>
-        <div>
-          <h1>{tool.name}</h1>
+        <div className="tool-head__text">
+          <div className="tool-head__row">
+            <h1>{tool.name}</h1>
+            <button
+              type="button"
+              className={`star-btn${starred ? ' is-on' : ''}`}
+              aria-pressed={starred}
+              onClick={() => toggleFavorite(tool.slug)}
+              title={starred ? 'Remove from your tools' : 'Save to your tools'}
+            >
+              <Star size={16} aria-hidden="true" fill={starred ? 'currentColor' : 'none'} />
+              <span>{starred ? 'Saved' : 'Save'}</span>
+            </button>
+          </div>
           <p className="tool-head__intro">{tool.intro}</p>
         </div>
       </header>

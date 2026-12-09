@@ -43,3 +43,19 @@ export function CategoryCard({ category }) {
     </Link>
   );
 }
+
+/** A compact one-line tool link, used in lists on the homepage. */
+export function ToolRow({ tool, compact = false }) {
+  return (
+    <Link to={`/tools/${tool.slug}/`} className={`tool-row${compact ? ' tool-row--compact' : ''}`} style={categoryStyle(tool.category)}>
+      <span className="tool-card__icon tool-row__icon">
+        <Icon name={tool.icon} size={compact ? 15 : 17} />
+      </span>
+      <span className="tool-row__text">
+        <span className="tool-row__name">{tool.name}</span>
+        {!compact && <span className="tool-row__desc">{tool.short}</span>}
+      </span>
+      <ArrowUpRight className="tool-row__arrow" size={16} aria-hidden="true" />
+    </Link>
+  );
+}

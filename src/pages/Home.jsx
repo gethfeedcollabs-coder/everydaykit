@@ -1,6 +1,6 @@
 import { ArrowRight, CloudOff, History, Lock, Star, UserX, WifiOff } from 'lucide-react';
 import SearchCombobox from '../components/SearchCombobox.jsx';
-import { ToolGrid, ToolRow } from '../components/Cards.jsx';
+import { BigToolCard, ToolGrid, ToolRow } from '../components/Cards.jsx';
 import AdSlot from '../components/AdSlot.jsx';
 import { categories, categoryStyle } from '../data/categories.js';
 import { getTool, popularTools, tools, toolsInCategory } from '../data/tools.js';
@@ -144,20 +144,22 @@ export default function Home() {
           return (
             <section key={c.slug} id={`cat-${c.slug}`} className="cat-section" style={categoryStyle(c.slug)} aria-labelledby={`cat-h-${c.slug}`}>
               <div className="cat-section__head">
-                <span className="tool-card__icon">
-                  <Icon name={c.icon} size={20} />
-                </span>
                 <div className="cat-section__title">
                   <h2 id={`cat-h-${c.slug}`}>{c.name}</h2>
                   <p>{c.description}</p>
                 </div>
-                <Link to={`/categories/${c.slug}/`} className="section__more">
-                  All {list.length} <ArrowRight size={16} aria-hidden="true" />
+                <Link to={`/categories/${c.slug}/`} className="cat-section__count">
+                  <span className="cat-section__num">{list.length}</span>
+                  <span className="cat-section__unit">{list.length === 1 ? 'tool' : 'tools'}</span>
+                  <span className="sr-only"> in {c.name}</span>
+                  <span className="cat-section__go">
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </span>
                 </Link>
               </div>
-              <div className="row-list row-list--grid">
+              <div className={`bento bento--${Math.min(list.length, 4)}`}>
                 {list.map((t) => (
-                  <ToolRow key={t.slug} tool={t} />
+                  <BigToolCard key={t.slug} tool={t} />
                 ))}
               </div>
             </section>

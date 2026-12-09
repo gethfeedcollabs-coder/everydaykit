@@ -1,9 +1,10 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from '../lib/router.jsx';
 import { Icon } from '../lib/icons.jsx';
 import { toolsInCategory } from '../data/tools.js';
 import { getCategory, categoryStyle } from '../data/categories.js';
 import { plural } from '../lib/format.js';
+import ToolPreview from './ToolPreview.jsx';
 
 export function ToolCard({ tool, showCategory = true }) {
   return (
@@ -56,6 +57,27 @@ export function ToolRow({ tool, compact = false }) {
         {!compact && <span className="tool-row__desc">{tool.short}</span>}
       </span>
       <ArrowUpRight className="tool-row__arrow" size={16} aria-hidden="true" />
+    </Link>
+  );
+}
+
+/** A big tool card with an illustrated preview, used in the homepage category sections. */
+export function BigToolCard({ tool }) {
+  return (
+    <Link to={`/tools/${tool.slug}/`} className="card big-card" style={categoryStyle(tool.category)}>
+      <ToolPreview slug={tool.slug} />
+      <span className="big-card__body">
+        <span className="big-card__title">
+          <span className="tool-card__icon big-card__icon">
+            <Icon name={tool.icon} size={18} />
+          </span>
+          <span className="big-card__name">{tool.name}</span>
+        </span>
+        <span className="big-card__desc">{tool.short}</span>
+        <span className="big-card__open">
+          Open <ArrowRight size={15} aria-hidden="true" />
+        </span>
+      </span>
     </Link>
   );
 }

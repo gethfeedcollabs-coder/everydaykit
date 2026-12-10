@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { ToolGrid } from '../components/Cards.jsx';
-import { tools, toolsInCategory } from '../data/tools.js';
-import { categories, getCategory } from '../data/categories.js';
+import { rankedCategories, tools, toolsInCategory } from '../data/tools.js';
+import { getCategory } from '../data/categories.js';
 import { searchTools } from '../lib/search.js';
 import { Link, useRouter } from '../lib/router.jsx';
 
@@ -64,7 +64,7 @@ export default function ToolsPage() {
           </div>
         )
       ) : (
-        categories.map((c) => {
+        rankedCategories().map((c) => {
           const list = toolsInCategory(c.slug);
           if (!list.length) return null;
           return (

@@ -22,7 +22,7 @@ export const categories = [
     ink: '#ffffff',
     name: 'Time & Dates',
     icon: 'CalendarDays',
-    description: 'Ages, date differences, countdowns and deadlines, done in seconds.',
+    description: 'Timers, stopwatches, ages, countdowns and date differences, done in seconds.',
   },
   {
     slug: 'daily-life',
@@ -30,7 +30,7 @@ export const categories = [
     ink: '#2b2000',
     name: 'Daily Life',
     icon: 'Sun',
-    description: 'Checklists and trackers that keep everyday life running smoothly.',
+    description: 'Percentages, unit conversions, checklists and trackers for everyday life.',
   },
   {
     slug: 'work-productivity',
@@ -38,7 +38,7 @@ export const categories = [
     ink: '#ffffff',
     name: 'Work & Productivity',
     icon: 'Briefcase',
-    description: 'Track your hours and stay on top of your working week.',
+    description: 'Track your hours and make strong passwords for work and life.',
   },
   {
     slug: 'travel',
@@ -54,7 +54,7 @@ export const categories = [
     ink: '#ffffff',
     name: 'Files & Images',
     icon: 'Image',
-    description: 'Shrink and prepare files privately, right in your browser.',
+    description: 'Make QR codes and shrink photos privately, right in your browser.',
   },
   {
     slug: 'health-fitness',
@@ -62,7 +62,7 @@ export const categories = [
     ink: '#ffffff',
     name: 'Health & Fitness',
     icon: 'HeartPulse',
-    description: 'Calories, protein, water and weight goals, worked out in seconds.',
+    description: 'Calories, BMI, protein, water and weight goals, worked out in seconds.',
   },
 ];
 

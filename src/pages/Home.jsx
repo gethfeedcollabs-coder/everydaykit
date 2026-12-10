@@ -2,14 +2,20 @@ import { ArrowRight, CloudOff, History, Lock, Star, UserX, WifiOff } from 'lucid
 import SearchCombobox from '../components/SearchCombobox.jsx';
 import { BigToolCard, ToolGrid, ToolRow } from '../components/Cards.jsx';
 import AdSlot from '../components/AdSlot.jsx';
-import { categories, categoryStyle } from '../data/categories.js';
-import { getTool, popularTools, tools, toolsInCategory } from '../data/tools.js';
+import { categoryStyle } from '../data/categories.js';
+import { getTool, popularTools, rankedCategories, tools, toolsInCategory } from '../data/tools.js';
 import QuickAnswer from '../components/QuickAnswer.jsx';
 import { Icon } from '../lib/icons.jsx';
 import { Link } from '../lib/router.jsx';
 import { clearRecent, useMyTools } from '../lib/myTools.js';
 
-const QUICK = ['Calculate discount', 'Split restaurant bill', 'Calculate age', 'Compress image'];
+// Shortcuts under the search box: the most-searched everyday tools.
+const QUICK = [
+  ['mortgage-calculator', 'Mortgage payment'],
+  ['timer', 'Set a timer'],
+  ['currency-converter', 'Convert currency'],
+  ['calorie-calculator', 'Daily calories'],
+];
 
 const FAQ = [
   {
@@ -18,7 +24,15 @@ const FAQ = [
   },
   {
     q: 'Do you see what I type or upload?',
-    a: 'No. The tools run inside your browser, so numbers, dates and images stay on your device. Nothing is sent to a server.',
+    a: 'No. The tools run inside your browser, so your numbers, text and images stay on your device. The only thing any tool downloads is public data, such as today\u2019s exchange rates.',
+  },
+  {
+    q: 'Which tools are most popular?',
+    a: 'Tools are listed by how often people search for them. The mortgage calculator, timer, calorie calculator and currency converter are the most searched, followed by loan, savings, QR code and password tools.',
+  },
+  {
+    q: 'Do the tools work in my country?',
+    a: 'Yes. Money tools let you pick from more than 30 currencies, and health, cooking and unit tools work in both metric and US/imperial units.',
   },
   {
     q: 'How do I save my favourite tools?',
@@ -57,7 +71,7 @@ function MyToolsPanel({ title, icon, slugs, loaded, empty, action }) {
 
 export default function Home() {
   const { favorites, recent, loaded } = useMyTools();
-  const withTools = categories.filter((c) => toolsInCategory(c.slug).length > 0);
+  const withTools = rankedCategories().filter((c) => toolsInCategory(c.slug).length > 0);
 
   return (
     <div className="container home">
@@ -73,7 +87,7 @@ export default function Home() {
             </h1>
             <p className="hero__subtitle">Simple tools for life's little problems.</p>
             <p className="hero__pitch">
-              Money. Home. Dates. Travel. Photos. <strong>Worked out right in your browser</strong>, so nothing you type ever
+              Money. Time. Health. Home. Travel. <strong>Worked out right in your browser</strong>, so nothing you type ever
               leaves your device.
             </p>
             <div className="hero__trust">
@@ -83,9 +97,9 @@ export default function Home() {
             </div>
             <SearchCombobox variant="hero" />
             <div className="hero__quick" aria-label="Popular searches">
-              {QUICK.map((q) => (
-                <Link key={q} to={`/tools/?q=${encodeURIComponent(q)}`} className="hero__quick-link">
-                  {q}
+              {QUICK.map(([slug, label]) => (
+                <Link key={slug} to={`/tools/${slug}/`} className="hero__quick-link">
+                  {label}
                 </Link>
               ))}
             </div>
@@ -129,7 +143,7 @@ export default function Home() {
 
         <section className="section" aria-labelledby="popular-heading">
           <div className="section__head">
-            <h2 id="popular-heading">Popular tools</h2>
+            <h2 id="popular-heading">Most searched tools</h2>
             <Link to="/tools/" className="section__more">
               All tools <ArrowRight size={16} aria-hidden="true" />
             </Link>

@@ -8,17 +8,17 @@ const staticPages = {
     page: 'home',
     title: `${SITE_NAME} – Free Everyday Tools & Calculators`,
     description:
-      'Free online tools for everyday problems: discount, tip and bill splitting calculators, age and date tools, an image compressor and more. No sign-up, works on any device.',
+      `Free everyday tools in one place: mortgage and loan calculators, a timer, currency and unit converters, calorie and BMI calculators, a QR code generator and more. ${tools.length} tools, no sign-up, works on any device.`,
   },
   '/tools/': {
     page: 'tools',
     title: `All Tools – ${SITE_NAME}`,
-    description: 'Browse every free EverydayKit tool: money, home, dates, daily life, work, travel and image tools. No sign-up needed.',
+    description: `Browse all ${tools.length} free EverydayKit tools, most popular first: money, time, health, home, travel, files and more. No sign-up needed.`,
   },
   '/categories/': {
     page: 'categories',
     title: `Tool Categories – ${SITE_NAME}`,
-    description: 'Find the right everyday tool by category: Shopping & Money, Home, Time & Dates, Daily Life, Work, Travel, Files & Images and Health.',
+    description: 'Find the right everyday tool by category: Shopping & Money, Time & Dates, Health & Fitness, Daily Life, Home, Work, Travel and Files & Images.',
   },
   '/about/': {
     page: 'about',

@@ -15,7 +15,8 @@ export function About() {
     <Prose title={`About ${SITE_NAME}`} lead={TAGLINE}>
       <p>
         {SITE_NAME} is a free collection of small, practical tools for the little problems that come up every day:
-        working out a discount, splitting a bill, checking a return deadline or shrinking a photo.
+        working out a mortgage payment, setting a timer, converting currency or units, checking your daily calories,
+        making a QR code or splitting a bill. The tools people search for most are always at the top.
       </p>
       <h2>Our principles</h2>
       <ul>
@@ -34,17 +35,21 @@ export function About() {
 export function Privacy() {
   return (
     <Prose title="Privacy Policy" lead="Short version: your data stays on your device.">
-      <p><em>Last updated: 9 December 2026</em></p>
+      <p><em>Last updated: 10 December 2026</em></p>
       <h2>What we collect</h2>
       <p>
         {SITE_NAME} tools run entirely in your web browser. Numbers, dates, text and images you enter or upload are
         processed on your device and are not sent to us or anyone else. We do not require an account and we do not use
         tracking cookies.
       </p>
+      <p>
+        The Currency Converter downloads public exchange rates from Exchange Rate API (open.er-api.com) once every few
+        hours. That request contains no information about you or the amounts you convert.
+      </p>
       <h2>Data saved on your device</h2>
       <p>
-        Some tools remember your settings or lists (for example your currency, your moving checklist or your expiry
-        tracker) using your browser's local storage. This data stays on your device. You can remove it at any time by
+        Some tools remember your settings or lists (for example your currency, units, height and weight, your weight
+        journey, your moving checklist or your expiry tracker) using your browser's local storage. This data stays on your device. You can remove it at any time by
         clearing your browser's site data for {SITE_NAME}.
       </p>
       <h2>Hosting</h2>

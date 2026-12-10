@@ -1,5 +1,5 @@
 import { CategoryCard } from '../components/Cards.jsx';
-import { categories } from '../data/categories.js';
+import { rankedCategories } from '../data/tools.js';
 
 export default function CategoriesPage() {
   return (
@@ -9,7 +9,7 @@ export default function CategoriesPage() {
         <p className="page__lead">Find the right tool for the job.</p>
       </header>
       <div className="grid grid--categories">
-        {categories.map((c) => (
+        {rankedCategories().map((c) => (
           <CategoryCard key={c.slug} category={c} />
         ))}
       </div>

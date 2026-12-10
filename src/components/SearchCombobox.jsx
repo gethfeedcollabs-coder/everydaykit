@@ -73,7 +73,7 @@ export default function SearchCombobox({ variant = 'hero', autoFocus = false, on
           ref={inputRef}
           type="search"
           className="search__input"
-          placeholder={variant === 'hero' ? 'Try "split bill" or "discount"' : 'Search tools…'}
+          placeholder={variant === 'hero' ? 'Try "mortgage", "timer" or "kg to lbs"' : 'Search tools…'}
           value={query}
           autoFocus={autoFocus}
           role="combobox"

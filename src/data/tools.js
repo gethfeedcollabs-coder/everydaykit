@@ -1,6 +1,7 @@
 // Every tool's name, page text, SEO text and search keywords live here.
 // The working calculator for each tool is in src/tools/ (see src/tools/index.js).
 import { toolComponents } from '../tools/index.js';
+import { categories } from './categories.js';
 
 export const allTools = [
   // ───────────── Shopping & Money ─────────────
@@ -1029,11 +1030,57 @@ export const allTools = [
   },
 ];
 
-// Only tools that have a working component are shown on the site.
-export const tools = allTools.filter((t) => toolComponents[t.slug]);
+// How many people search for each tool on Google every month (US, Semrush, Oct 2026).
+// Tools are listed most-searched first everywhere on the site.
+// Figures marked "est." have no public number yet and are our best estimate. Update them any time.
+export const MONTHLY_SEARCHES = {
+  'mortgage-calculator': 5000000,
+  timer: 4090000,
+  'calorie-calculator': 3350000,
+  'currency-converter': 3350000,
+  'loan-calculator': 2740000,
+  'compound-interest-calculator': 2740000,
+  'qr-code-generator': 2740000,
+  'password-generator': 2240000,
+  'tip-calculator': 1830000,
+  stopwatch: 1830000,
+  'percentage-calculator': 1600000, // est. (top percentage site gets 1.6M visits a month)
+  'unit-converter': 1500000, // "cm to inches" alone
+  'countdown-calculator': 1500000, // "how many days until christmas"
+  'age-calculator': 1220000,
+  'bmi-calculator': 1000000, // est.
+  'working-hours-calculator': 715000, // "time calculator" + "hours calculator"
+  'date-difference-calculator': 450000, // est.
+  'protein-calculator': 300000, // est.
+  'discount-calculator': 300000, // est.
+  'image-compressor': 200000, // est.
+  'paint-calculator': 120000, // est.
+  'water-intake-calculator': 100000, // est.
+  'bill-splitter': 100000, // est.
+  'electricity-cost-calculator': 90000, // est.
+  'unit-price-comparison': 60000, // est.
+  'weight-loss-tracker': 50000, // est.
+  'moving-checklist': 40000, // est.
+  'trip-budget-calculator': 20000, // est.
+  'return-deadline-calculator': 10000, // est.
+  'expiry-date-tracker': 10000, // est.
+};
+export const searches = (slug) => MONTHLY_SEARCHES[slug] || 0;
+
+// Only tools that have a working component are shown on the site, most-searched first.
+export const tools = allTools
+  .filter((t) => toolComponents[t.slug])
+  .sort((a, b) => searches(b.slug) - searches(a.slug));
 
 export const getTool = (slug) => tools.find((t) => t.slug === slug);
 export const toolsInCategory = (categorySlug) => tools.filter((t) => t.category === categorySlug);
-export const popularTools = () => tools.filter((t) => t.popular);
+export const popularTools = () => tools.slice(0, 8);
 export const recentTools = (n = 6) =>
   [...tools].sort((a, b) => b.added.localeCompare(a.added) || tools.indexOf(b) - tools.indexOf(a)).slice(0, n);
+
+// Categories ordered by how many people search for their tools. Empty categories go last.
+export const rankedCategories = () =>
+  [...categories].sort(
+    (a, b) =>
+      toolsInCategory(b.slug).reduce((n, t) => n + searches(t.slug), 0) - toolsInCategory(a.slug).reduce((n, t) => n + searches(t.slug), 0),
+  );

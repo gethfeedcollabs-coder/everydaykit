@@ -2,7 +2,7 @@
 
 **Small tools. Everyday problems. One place.**
 
-A free website of 15 small, practical tools. Everything runs in the visitor's browser: no accounts, no servers, no paid services.
+A free website of small, practical everyday tools (30 and counting). Everything runs in the visitor's browser: no accounts, no servers, no paid services.
 
 ---
 
@@ -109,7 +109,8 @@ Get the first tools working well before buying a domain.
 2. Put any maths in `src/lib/calc.js` and add a check for it in `tests/calc.test.js`.
 3. Create the tool's screen in `src/tools/` (copy a similar tool as a starting point).
 4. Register it in `src/tools/index.js`.
-5. Run `npm test` and `npm run build`.
+5. Add its monthly Google searches to `MONTHLY_SEARCHES` in `src/data/tools.js` (tools are shown most-searched first).
+6. Run `npm test` and `npm run build`.
 
 It automatically appears in search, its category, the sitemap and the "All tools" page.
 

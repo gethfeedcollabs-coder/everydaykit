@@ -2,23 +2,24 @@ import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../lib/router.jsx';
 import { categoryStyle } from '../data/categories.js';
-import { diffDays, discount, parseISODate, tip, todayISO } from '../lib/calc.js';
+import { diffDays, discount, parseISODate, todayISO } from '../lib/calc.js';
+import { loanPayment } from '../lib/finance.js';
 import { formatMoney, parseNumber, plural } from '../lib/format.js';
 import { loadValue } from '../lib/storage.js';
 
 // A small "try it now" calculator in the homepage hero.
 const TABS = [
+  { id: 'mortgage', label: 'Mortgage', slug: 'mortgage-calculator', category: 'shopping-money' },
   { id: 'discount', label: '% off', slug: 'discount-calculator', category: 'shopping-money' },
-  { id: 'tip', label: 'Tip', slug: 'tip-calculator', category: 'shopping-money' },
   { id: 'days', label: 'Days until', slug: 'date-difference-calculator', category: 'time-dates' },
 ];
 
 export default function QuickAnswer() {
-  const [tab, setTab] = useState('discount');
+  const [tab, setTab] = useState('mortgage');
   const [price, setPrice] = useState('80');
   const [pct, setPct] = useState('25');
-  const [bill, setBill] = useState('64');
-  const [tipPct, setTipPct] = useState('15');
+  const [home, setHome] = useState('450000');
+  const [rate, setRate] = useState('5');
   const [date, setDate] = useState('');
   const [today, setToday] = useState('');
   const [currency, setCurrency] = useState('USD');
@@ -43,13 +44,12 @@ export default function QuickAnswer() {
       big = money(r.finalPrice);
       sub = `You save ${money(r.saved)}`;
     }
-  } else if (tab === 'tip') {
-    const b = parseNumber(bill);
-    const t = parseNumber(tipPct);
-    if (b > 0 && t >= 0 && t <= 100) {
-      const r = tip(b, t);
-      big = money(r.total);
-      sub = `${money(r.tip)} tip`;
+  } else if (tab === 'mortgage') {
+    const h = parseNumber(home);
+    const r = parseNumber(rate);
+    if (h > 0 && r >= 0 && r <= 30) {
+      big = money(loanPayment(h * 0.8, r, 300));
+      sub = 'a month, with 20% down over 25 years';
     }
   } else if (date && today) {
     const a = parseISODate(today);
@@ -92,15 +92,15 @@ export default function QuickAnswer() {
             </label>
           </>
         )}
-        {tab === 'tip' && (
+        {tab === 'mortgage' && (
           <>
             <label className="quick__field">
-              <span>Bill</span>
-              <input className="input" inputMode="decimal" value={bill} onChange={(e) => setBill(e.target.value)} />
+              <span>Home price</span>
+              <input className="input" inputMode="decimal" value={home} onChange={(e) => setHome(e.target.value)} />
             </label>
             <label className="quick__field">
-              <span>Tip %</span>
-              <input className="input" inputMode="decimal" value={tipPct} onChange={(e) => setTipPct(e.target.value)} />
+              <span>Interest rate %</span>
+              <input className="input" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} />
             </label>
           </>
         )}

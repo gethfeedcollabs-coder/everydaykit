@@ -58,11 +58,11 @@ export const categories = [
   },
   {
     slug: 'health-fitness',
-    color: '#f03e3e',
+    color: '#e03131',
     ink: '#ffffff',
     name: 'Health & Fitness',
     icon: 'HeartPulse',
-    description: 'Simple helpers for healthier habits. More tools coming soon.',
+    description: 'Calories, protein, water and weight goals, worked out in seconds.',
   },
 ];
 

@@ -157,7 +157,7 @@ export default function Home() {
                   </span>
                 </Link>
               </div>
-              <div className={`bento bento--${Math.min(list.length, 4)}`}>
+              <div className={`bento bento--${Math.min(list.length, 5)}`}>
                 {list.map((t) => (
                   <BigToolCard key={t.slug} tool={t} />
                 ))}

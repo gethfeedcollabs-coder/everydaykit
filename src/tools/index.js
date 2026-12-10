@@ -19,6 +19,11 @@ const ExpiryDateTracker = lazy(() => import('./ExpiryDateTracker.jsx'));
 const WorkingHoursCalculator = lazy(() => import('./WorkingHoursCalculator.jsx'));
 const TripBudgetCalculator = lazy(() => import('./TripBudgetCalculator.jsx'));
 const ImageCompressor = lazy(() => import('./ImageCompressor.jsx'));
+const CalorieCalculator = lazy(() => import('./CalorieCalculator.jsx'));
+const ProteinCalculator = lazy(() => import('./ProteinCalculator.jsx'));
+const BmiCalculator = lazy(() => import('./BmiCalculator.jsx'));
+const WaterIntakeCalculator = lazy(() => import('./WaterIntakeCalculator.jsx'));
+const WeightLossTracker = lazy(() => import('./WeightLossTracker.jsx'));
 
 export const toolComponents = {
   'discount-calculator': DiscountCalculator,
@@ -36,4 +41,9 @@ export const toolComponents = {
   'working-hours-calculator': WorkingHoursCalculator,
   'trip-budget-calculator': TripBudgetCalculator,
   'image-compressor': ImageCompressor,
+  'calorie-calculator': CalorieCalculator,
+  'protein-calculator': ProteinCalculator,
+  'bmi-calculator': BmiCalculator,
+  'water-intake-calculator': WaterIntakeCalculator,
+  'weight-loss-tracker': WeightLossTracker,
 };

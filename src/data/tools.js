@@ -557,6 +557,206 @@ export const allTools = [
     ],
     related: ['trip-budget-calculator', 'moving-checklist', 'unit-price-comparison'],
   },
+  // ───────────── Health & Fitness ─────────────
+  {
+    slug: 'calorie-calculator',
+    name: 'Calorie Calculator',
+    category: 'health-fitness',
+    icon: 'Flame',
+    popular: true,
+    added: '2026-12-10',
+    short: 'How many calories a day to lose, keep or gain weight.',
+    title: 'Calorie Calculator – Daily Calories to Lose or Maintain Weight',
+    description:
+      'Free calorie calculator. Enter your age, height, weight and activity level to see how many calories you need a day to maintain, lose or gain weight. Metric and US units.',
+    keywords: ['calorie', 'calories', 'kcal', 'tdee', 'bmr', 'maintenance calories', 'calorie deficit', 'diet', 'lose weight', 'weight loss', 'gain weight', 'how many calories', 'energy', 'food', 'cut', 'bulk'],
+    intro:
+      'Find out how many calories your body uses in a normal day, and how much to eat to lose, keep or gain weight at a steady pace. It uses the Mifflin-St Jeor formula, the one most dietitians start with.',
+    howTo: [
+      'Choose metric or US units.',
+      'Enter your sex, age, height and weight.',
+      'Pick how active you are on a typical week.',
+      'See your maintenance calories and daily targets for losing or gaining weight.',
+    ],
+    faqs: [
+      {
+        q: 'How is this calculated?',
+        a: 'First it estimates the calories your body burns at rest (your BMR) with the Mifflin-St Jeor formula. Then it multiplies that by your activity level to get your daily total, often called TDEE or maintenance calories.',
+      },
+      {
+        q: 'How much should I eat to lose 0.5 kg (1 lb) a week?',
+        a: 'About 550 calories a day less than your maintenance number. Losing 1 kg of body fat takes roughly 7,700 calories, so a 550 calorie gap each day adds up to about 0.5 kg a week.',
+      },
+      {
+        q: 'How accurate is it?',
+        a: 'It is a good starting point, usually within about 10% for most people. Track your weight for 2 to 3 weeks and adjust by 100 to 200 calories if you are not moving in the direction you want.',
+      },
+      {
+        q: 'Why are some targets marked "too low"?',
+        a: 'Eating under about 1,200 calories a day (women) or 1,500 (men) makes it hard to get enough nutrients and is best done with a doctor. Choose a slower weekly goal instead.',
+      },
+    ],
+    related: ['protein-calculator', 'weight-loss-tracker', 'bmi-calculator'],
+  },
+  {
+    slug: 'protein-calculator',
+    name: 'Protein Calculator',
+    category: 'health-fitness',
+    icon: 'Egg',
+    popular: true,
+    added: '2026-12-10',
+    short: 'How much protein to eat a day, and per meal.',
+    title: 'Protein Calculator – How Much Protein Do I Need a Day?',
+    description:
+      'Free protein calculator. Enter your weight and goal (general health, exercise, weight loss or muscle building) to see how many grams of protein you need per day and per meal.',
+    keywords: ['protein', 'protein intake', 'grams of protein', 'how much protein', 'muscle', 'gym', 'macros', 'diet', 'high protein', 'weight loss', 'bodybuilding', 'nutrition', 'meal'],
+    intro:
+      'Protein keeps you full and helps your muscles recover, but how much do you actually need? Enter your weight and goal to get a daily range in grams, split across your meals, with everyday foods to show what it looks like.',
+    howTo: [
+      'Choose metric or US units and enter your weight.',
+      'Pick the goal that fits you best.',
+      'Choose how many meals you usually eat a day.',
+      'See your daily protein range, the amount per meal, and food examples.',
+    ],
+    faqs: [
+      {
+        q: 'How much protein do I need a day?',
+        a: 'The basic guideline for adults is 0.8 g per kg of body weight. People who exercise regularly often do better with 1.2 to 1.6 g per kg, and people building muscle or losing weight with 1.6 to 2.2 g per kg.',
+      },
+      {
+        q: 'Why does losing weight need more protein?',
+        a: 'When you eat less, extra protein helps you keep muscle and feel full, so more of the weight you lose comes from fat.',
+      },
+      {
+        q: 'Is it better to spread protein across meals?',
+        a: 'Yes. Most people do well with 20 to 40 g at each meal rather than most of it at dinner.',
+      },
+      {
+        q: 'Is a high-protein diet safe?',
+        a: 'For healthy people, intakes up to about 2 g per kg are generally considered safe. If you have kidney disease or another condition, ask your doctor first.',
+      },
+    ],
+    related: ['calorie-calculator', 'water-intake-calculator', 'weight-loss-tracker'],
+  },
+  {
+    slug: 'bmi-calculator',
+    name: 'BMI Calculator',
+    category: 'health-fitness',
+    icon: 'Gauge',
+    popular: false,
+    added: '2026-12-10',
+    short: 'Check your BMI and healthy weight range.',
+    title: 'BMI Calculator – Body Mass Index & Healthy Weight Range',
+    description:
+      'Free BMI calculator for adults. Enter your height and weight in metric or US units to see your body mass index, what it means, and the healthy weight range for your height.',
+    keywords: ['bmi', 'body mass index', 'healthy weight', 'ideal weight', 'overweight', 'underweight', 'obese', 'weight for height', 'height', 'weight'],
+    intro:
+      'BMI compares your weight with your height. It is a quick, rough check, and this calculator also shows the weight range that counts as healthy for your height.',
+    howTo: [
+      'Choose metric or US units.',
+      'Enter your height and weight.',
+      'See your BMI, its category, and the healthy weight range for your height.',
+    ],
+    faqs: [
+      {
+        q: 'What is a healthy BMI?',
+        a: 'For adults, 18.5 to 24.9 is called a healthy weight. Under 18.5 is underweight, 25 to 29.9 is overweight, and 30 or more is obesity.',
+      },
+      {
+        q: 'How is BMI calculated?',
+        a: 'Weight in kilograms divided by height in metres squared. For example, 70 kg and 1.75 m gives 70 ÷ (1.75 × 1.75) = 22.9.',
+      },
+      {
+        q: 'Is BMI accurate for everyone?',
+        a: 'No. It does not tell muscle from fat, so very muscular people can score high. Some groups, including many people of Asian background, may have health risks at a lower BMI. Waist size is a useful second check.',
+      },
+      {
+        q: 'Can children use this?',
+        a: 'No. Children and teenagers need BMI-for-age charts, because a healthy BMI changes as they grow. This tool is for adults aged 18 and over.',
+      },
+    ],
+    related: ['calorie-calculator', 'weight-loss-tracker', 'protein-calculator'],
+  },
+  {
+    slug: 'water-intake-calculator',
+    name: 'Water Intake Calculator',
+    category: 'health-fitness',
+    icon: 'GlassWater',
+    popular: false,
+    added: '2026-12-10',
+    short: 'How much water to drink today.',
+    title: 'Water Intake Calculator – How Much Water Should I Drink a Day?',
+    description:
+      'Free water intake calculator. Enter your weight, exercise and the weather to see how much water to drink a day, in litres, ounces and glasses.',
+    keywords: ['water', 'water intake', 'hydration', 'drink', 'drinking water', 'how much water', 'litres', 'liters', 'glasses of water', 'dehydration', 'fluid', 'ounces'],
+    intro:
+      'Forget the one-size "8 glasses" rule. This estimate is based on your body weight, adds extra for exercise and hot weather, and shows the answer in litres, ounces and glasses.',
+    howTo: [
+      'Choose metric or US units and enter your weight.',
+      'Add how many minutes you exercise today.',
+      'Tick the box if it is hot or humid.',
+      'See how much to drink and how many glasses that is.',
+    ],
+    faqs: [
+      {
+        q: 'How is this worked out?',
+        a: 'About 33 ml per kg of body weight (roughly half an ounce per pound), plus about 350 ml (12 oz) for every 30 minutes of exercise and 500 ml (17 oz) extra in hot weather.',
+      },
+      {
+        q: 'Do tea, coffee and food count?',
+        a: 'Yes. All drinks count, including tea and coffee, and about a fifth of the water most people get comes from food such as fruit, vegetables and soup.',
+      },
+      {
+        q: 'How can I tell if I am drinking enough?',
+        a: 'Pale yellow urine and rarely feeling thirsty are good signs. Dark yellow urine, headaches and tiredness can mean you need more.',
+      },
+      {
+        q: 'Can I drink too much water?',
+        a: 'It is rare, but drinking very large amounts quickly can be dangerous. Spread your water through the day. If you have heart or kidney problems, follow your doctor\'s advice on fluids.',
+      },
+    ],
+    related: ['protein-calculator', 'calorie-calculator', 'bmi-calculator'],
+  },
+  {
+    slug: 'weight-loss-tracker',
+    name: 'Weight Loss Tracker',
+    category: 'health-fitness',
+    icon: 'TrendingDown',
+    popular: true,
+    added: '2026-12-10',
+    short: 'Log your weigh-ins and see your journey to your goal.',
+    title: 'Weight Loss Tracker – Log Your Weight & Track Progress to Your Goal',
+    description:
+      'Free, private weight loss tracker. Log your weight, set a goal, and see a chart of your progress, your average weekly change and when you will reach your goal. No sign-up.',
+    keywords: ['weight loss', 'weight tracker', 'weight log', 'weight journey', 'lose weight', 'goal weight', 'progress', 'weigh in', 'diet tracker', 'weight chart', 'weight gain'],
+    intro:
+      'Keep a simple log of your weigh-ins and watch your progress. Set a goal weight to see how far you have come, your average change each week, and the date you will reach your goal at your current pace. Everything stays on your device.',
+    howTo: [
+      'Choose kg or lb and type your goal weight.',
+      'Add a weigh-in with today\'s date and your weight.',
+      'Come back and add a new weigh-in every few days or once a week.',
+      'See your chart, progress, weekly average and expected goal date.',
+    ],
+    faqs: [
+      {
+        q: 'Is my weight data private?',
+        a: 'Yes. Your weigh-ins are saved only in this browser on this device. Nothing is uploaded, and there is no account. Clearing your browser data will delete them.',
+      },
+      {
+        q: 'How often should I weigh myself?',
+        a: 'Once a week, or a few times a week at the same time of day, is plenty. Weight goes up and down by 1 to 2 kg (2 to 4 lb) from day to day because of water and food, so look at the trend, not single days.',
+      },
+      {
+        q: 'How is the goal date worked out?',
+        a: 'The tracker draws a straight trend line through all your weigh-ins to find your average change per week, then works out when that pace would reach your goal. It updates every time you add a weigh-in.',
+      },
+      {
+        q: 'What is a healthy rate of weight loss?',
+        a: 'Most guidance suggests about 0.5 to 1 kg (1 to 2 lb) a week. Faster loss is harder to keep up and more likely to come back.',
+      },
+    ],
+    related: ['calorie-calculator', 'protein-calculator', 'bmi-calculator'],
+  },
 ];
 
 // Only tools that have a working component are shown on the site.

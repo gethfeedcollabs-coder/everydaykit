@@ -163,6 +163,56 @@ const previews = {
       <div className="pv-file">980 KB</div>
     </div>
   ),
+  'calorie-calculator': () => (
+    <div className="pv-center pv-col">
+      <strong className="pv-big">2,140 kcal</strong>
+      <span className="pv-small">a day to stay the same</span>
+      <span className="pv-chip">−0.5 kg/wk · 1,590</span>
+    </div>
+  ),
+  'protein-calculator': () => (
+    <div className="pv-center pv-col">
+      <strong className="pv-big">112 g</strong>
+      <div className="pv-split">
+        <span style={{ flex: 1 }} />
+        <span style={{ flex: 1 }} />
+        <span style={{ flex: 1 }} />
+      </div>
+      <span className="pv-small">≈ 37 g per meal</span>
+    </div>
+  ),
+  'bmi-calculator': () => (
+    <div className="pv-center pv-col">
+      <strong className="pv-big">22.9</strong>
+      <div className="pv-bmi">
+        <span style={{ flex: 3.5 }} />
+        <span style={{ flex: 6.5 }} />
+        <span style={{ flex: 5 }} />
+        <span style={{ flex: 10 }} />
+        <i style={{ left: '32%' }} />
+      </div>
+      <span className="pv-small">Healthy weight</span>
+    </div>
+  ),
+  'water-intake-calculator': () => (
+    <div className="pv-center pv-col">
+      <div className="pv-glasses">
+        {Array.from({ length: 8 }, (_, i) => (
+          <span key={i} className={i < 5 ? 'on' : ''} />
+        ))}
+      </div>
+      <strong className="pv-big">2.6 L</strong>
+    </div>
+  ),
+  'weight-loss-tracker': () => (
+    <div className="pv-center pv-col">
+      <svg className="pv-trend" viewBox="0 0 120 50" preserveAspectRatio="none">
+        <line x1="0" x2="120" y1="44" y2="44" />
+        <polyline points="0,6 20,12 40,11 60,20 80,24 100,30 120,33" />
+      </svg>
+      <span className="pv-chip">−6.4 kg · 71% there</span>
+    </div>
+  ),
 };
 
 export default function ToolPreview({ slug }) {

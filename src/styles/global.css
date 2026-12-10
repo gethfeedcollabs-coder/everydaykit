@@ -3849,3 +3849,40 @@ a.big-card:hover .pv > * {
   color: var(--muted);
   font-size: 0.92rem;
 }
+
+.coffee-btn--hero {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+.support-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  flex-wrap: wrap;
+  margin: 48px 0 8px;
+  padding: 28px 32px;
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, color-mix(in srgb, #ffdd00 22%, var(--card)), var(--card));
+  border: 1px solid color-mix(in srgb, #ffdd00 45%, var(--border));
+}
+
+.support-band h2 {
+  margin: 0 0 6px;
+}
+
+.support-band p {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--muted);
+}
+
+.coffee-btn--big {
+  height: 50px;
+  padding: 0 24px;
+  font-size: 1.02rem;
+}

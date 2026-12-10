@@ -5,6 +5,7 @@ import AdSlot from '../components/AdSlot.jsx';
 import { categoryStyle } from '../data/categories.js';
 import { getTool, popularTools, rankedCategories, tools, toolsInCategory } from '../data/tools.js';
 import QuickAnswer from '../components/QuickAnswer.jsx';
+import CoffeeButton, { coffeeUrl } from '../components/CoffeeButton.jsx';
 import { Icon } from '../lib/icons.jsx';
 import { Link } from '../lib/router.jsx';
 import { clearRecent, useMyTools } from '../lib/myTools.js';
@@ -81,6 +82,7 @@ export default function Home() {
             <p className="hero__brand">
               EverydayKit.
               <span className="hero__badge">Free forever</span>
+              <CoffeeButton className="coffee-btn--hero" />
             </p>
             <h1 className="hero__title">
               What do you <span className="hero__mark">need help</span> with?
@@ -192,6 +194,16 @@ export default function Home() {
             Read the privacy policy <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </section>
+
+        {coffeeUrl && (
+          <section className="support-band" aria-labelledby="support-heading">
+            <div>
+              <h2 id="support-heading">Keep EverydayKit free</h2>
+              <p>No ads, no sign-ups, no paid plans. If a tool saved you time or money, a coffee helps pay for new tools.</p>
+            </div>
+            <CoffeeButton className="coffee-btn--big" />
+          </section>
+        )}
 
         <section className="section faq" aria-labelledby="home-faq">
           <h2 id="home-faq">Questions</h2>

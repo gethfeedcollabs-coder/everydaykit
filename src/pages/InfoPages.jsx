@@ -1,6 +1,7 @@
 // Simple text pages: About, Privacy Policy, Contact, Suggest a Tool and Not Found.
 import { Link } from '../lib/router.jsx';
 import { CONTACT_EMAIL, SITE_NAME, TAGLINE } from '../config.js';
+import CoffeeButton, { coffeeUrl } from '../components/CoffeeButton.jsx';
 
 const Prose = ({ title, lead, children }) => (
   <div className="container page prose">
@@ -28,6 +29,13 @@ export function About() {
       <p>
         Missing something? <Link to="/suggest/">Suggest a tool</Link>.
       </p>
+      {coffeeUrl && (
+        <>
+          <h2>Support {SITE_NAME}</h2>
+          <p>{SITE_NAME} has no ads and no paid plans. If a tool saved you time, you can buy me a coffee. It helps pay for new tools.</p>
+          <CoffeeButton />
+        </>
+      )}
     </Prose>
   );
 }

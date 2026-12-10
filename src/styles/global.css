@@ -3818,3 +3818,34 @@ a.big-card:hover .pv > * {
     white-space: nowrap;
   }
 }
+
+/* Buy Me a Coffee */
+.coffee-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #1d1a16;
+  background: #ffdd00;
+  border-radius: 999px;
+  text-decoration: none !important;
+  transition: transform 0.1s, box-shadow 0.15s;
+}
+
+.coffee-btn:hover {
+  box-shadow: 0 4px 14px rgb(255 221 0 / 35%);
+  transform: translateY(-1px);
+}
+
+.footer__brand .coffee-btn {
+  margin-top: 6px;
+}
+
+.coffee-card p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}

@@ -2,6 +2,7 @@ import { Link } from '../lib/router.jsx';
 import { categories } from '../data/categories.js';
 import { TAGLINE } from '../config.js';
 import Logo from './Logo.jsx';
+import CoffeeButton from './CoffeeButton.jsx';
 
 export default function Footer() {
   return (
@@ -11,6 +12,7 @@ export default function Footer() {
           <Logo />
           <p>{TAGLINE}</p>
           <p className="footer__note">Free, no sign-up. Your data stays in your browser.</p>
+          <CoffeeButton />
         </div>
         <nav className="footer__col" aria-label="Categories">
           <h2>Categories</h2>

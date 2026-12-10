@@ -14,3 +14,6 @@ export const TAGLINE = 'Small tools. Everyday problems. One place.';
 
 // Future monetization. Leave false until you are approved for ads.
 export const ADS_ENABLED = false;
+
+// Buy Me a Coffee username (the part after buymeacoffee.com/). Leave '' to hide the button.
+export const BUY_ME_A_COFFEE = '';

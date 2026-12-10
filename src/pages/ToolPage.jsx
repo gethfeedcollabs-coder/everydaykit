@@ -3,6 +3,7 @@ import { ShieldCheck, Star } from 'lucide-react';
 import { markUsed, toggleFavorite, useMyTools } from '../lib/myTools.js';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import { ToolGrid } from '../components/Cards.jsx';
+import { CoffeeCard } from '../components/CoffeeButton.jsx';
 import AdSlot from '../components/AdSlot.jsx';
 import { getCategory, categoryStyle } from '../data/categories.js';
 import { getTool } from '../data/tools.js';
@@ -74,6 +75,7 @@ export default function ToolPage({ tool }) {
             <ShieldCheck size={16} aria-hidden="true" />
             Runs in your browser. Nothing you enter is sent to a server.
           </p>
+          <CoffeeCard />
           <AdSlot name="tool-side" />
         </aside>
       </div>

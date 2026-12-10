@@ -16,4 +16,4 @@ export const TAGLINE = 'Small tools. Everyday problems. One place.';
 export const ADS_ENABLED = false;
 
 // Buy Me a Coffee username (the part after buymeacoffee.com/). Leave '' to hide the button.
-export const BUY_ME_A_COFFEE = '';
+export const BUY_ME_A_COFFEE = 'jay.miggles';

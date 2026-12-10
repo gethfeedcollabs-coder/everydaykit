@@ -140,6 +140,16 @@ export default function Home() {
           <ToolGrid tools={top} showCategory />
         </section>
 
+        {coffeeUrl && (
+          <section className="support-band" aria-labelledby="support-heading">
+            <div>
+              <h2 id="support-heading">Keep EverydayKit free</h2>
+              <p>No ads, no sign-ups, no paid plans. If a tool saved you time or money, a coffee helps pay for new tools.</p>
+            </div>
+            <CoffeeButton className="coffee-btn--big" />
+          </section>
+        )}
+
         <section className="section" aria-labelledby="trending-heading">
           <div className="section__head">
             <h2 id="trending-heading">
@@ -214,15 +224,6 @@ export default function Home() {
           </Link>
         </section>
 
-        {coffeeUrl && (
-          <section className="support-band" aria-labelledby="support-heading">
-            <div>
-              <h2 id="support-heading">Keep EverydayKit free</h2>
-              <p>No ads, no sign-ups, no paid plans. If a tool saved you time or money, a coffee helps pay for new tools.</p>
-            </div>
-            <CoffeeButton className="coffee-btn--big" />
-          </section>
-        )}
 
         <section className="section faq" aria-labelledby="home-faq">
           <h2 id="home-faq">Questions</h2>

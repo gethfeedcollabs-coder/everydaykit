@@ -3864,7 +3864,7 @@ a.big-card:hover .pv > * {
   justify-content: space-between;
   gap: 20px 32px;
   flex-wrap: wrap;
-  margin: 48px 0 8px;
+  margin: 8px 0 8px;
   padding: 28px 32px;
   border-radius: var(--radius);
   background: linear-gradient(120deg, color-mix(in srgb, #ffdd00 22%, var(--card)), var(--card));

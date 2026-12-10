@@ -24,6 +24,16 @@ const ProteinCalculator = lazy(() => import('./ProteinCalculator.jsx'));
 const BmiCalculator = lazy(() => import('./BmiCalculator.jsx'));
 const WaterIntakeCalculator = lazy(() => import('./WaterIntakeCalculator.jsx'));
 const WeightLossTracker = lazy(() => import('./WeightLossTracker.jsx'));
+const CurrencyConverter = lazy(() => import('./CurrencyConverter.jsx'));
+const LoanCalculator = lazy(() => import('./LoanCalculator.jsx'));
+const MortgageCalculator = lazy(() => import('./MortgageCalculator.jsx'));
+const CompoundInterestCalculator = lazy(() => import('./CompoundInterestCalculator.jsx'));
+const PercentageCalculator = lazy(() => import('./PercentageCalculator.jsx'));
+const UnitConverter = lazy(() => import('./UnitConverter.jsx'));
+const TimerTool = lazy(() => import('./TimerTool.jsx'));
+const Stopwatch = lazy(() => import('./Stopwatch.jsx'));
+const QrCodeGenerator = lazy(() => import('./QrCodeGenerator.jsx'));
+const PasswordGenerator = lazy(() => import('./PasswordGenerator.jsx'));
 
 export const toolComponents = {
   'discount-calculator': DiscountCalculator,
@@ -46,4 +56,14 @@ export const toolComponents = {
   'bmi-calculator': BmiCalculator,
   'water-intake-calculator': WaterIntakeCalculator,
   'weight-loss-tracker': WeightLossTracker,
+  'currency-converter': CurrencyConverter,
+  'loan-calculator': LoanCalculator,
+  'mortgage-calculator': MortgageCalculator,
+  'compound-interest-calculator': CompoundInterestCalculator,
+  'percentage-calculator': PercentageCalculator,
+  'unit-converter': UnitConverter,
+  'timer': TimerTool,
+  'stopwatch': Stopwatch,
+  'qr-code-generator': QrCodeGenerator,
+  'password-generator': PasswordGenerator,
 };

@@ -757,6 +757,276 @@ export const allTools = [
     ],
     related: ['calorie-calculator', 'protein-calculator', 'bmi-calculator'],
   },
+  // ───────────── Batch: global everyday tools ─────────────
+  {
+    slug: 'currency-converter',
+    name: 'Currency Converter',
+    category: 'shopping-money',
+    icon: 'Coins',
+    popular: true,
+    added: '2026-12-10',
+    short: 'Convert between 160+ currencies at today’s rate.',
+    title: 'Currency Converter – Live Exchange Rates for 160+ Currencies',
+    description:
+      'Free currency converter with daily exchange rates for over 160 currencies, including USD, EUR, GBP, CAD, INR and AUD. Fast, simple and works on any device.',
+    keywords: ['currency', 'currency converter', 'exchange rate', 'convert money', 'forex', 'usd', 'eur', 'cad', 'inr', 'gbp', 'dollar', 'euro', 'rupee', 'pound', 'money converter', 'fx'],
+    intro:
+      'Find out what your money is worth in another currency. Rates update every day from a free exchange rate service, and a quick table shows common amounts so you can compare prices while you shop or travel.',
+    howTo: [
+      'Type the amount you want to convert.',
+      'Choose the currency you have and the one you want.',
+      'Tap the swap button to flip them.',
+      'See the converted amount and a table of common amounts.',
+    ],
+    faqs: [
+      { q: 'Where do the exchange rates come from?', a: 'From Exchange Rate API, a free service that publishes mid-market rates once a day. The time of the last update is shown under the result.' },
+      { q: 'Why is my bank’s rate different?', a: 'This tool shows the mid-market rate, which is halfway between buying and selling prices. Banks, card providers and exchange counters usually add 1–3% or a fixed fee on top.' },
+      { q: 'Does it work offline?', a: 'Yes, once you have opened it. The last rates are saved on your device and used if you lose your connection.' },
+      { q: 'Is my amount sent anywhere?', a: 'No. Your browser downloads the list of rates and does the maths on your device. The amount you type never leaves it.' },
+    ],
+    related: ['tip-calculator', 'trip-budget-calculator', 'percentage-calculator'],
+  },
+  {
+    slug: 'loan-calculator',
+    name: 'Loan & EMI Calculator',
+    category: 'shopping-money',
+    icon: 'Landmark',
+    popular: true,
+    added: '2026-12-10',
+    short: 'Monthly payment (EMI), total interest and payoff plan.',
+    title: 'Loan Calculator – Monthly Payment, EMI & Total Interest',
+    description:
+      'Free loan and EMI calculator. Enter the amount, interest rate and term to see your monthly payment, total interest and a year-by-year schedule. Works for car, personal and student loans.',
+    keywords: ['loan', 'loan calculator', 'emi', 'emi calculator', 'monthly payment', 'interest', 'car loan', 'auto loan', 'personal loan', 'student loan', 'amortization', 'repayment', 'borrow', 'finance'],
+    intro:
+      'See what a loan really costs before you sign. Enter the amount, interest rate and term to get your monthly payment (called EMI in India), the total interest, and how much you save by paying a little extra each month.',
+    howTo: [
+      'Choose your currency and enter the loan amount.',
+      'Enter the yearly interest rate and the term in years.',
+      'Optionally add an extra monthly payment.',
+      'See your monthly payment, total interest and a yearly schedule.',
+    ],
+    faqs: [
+      { q: 'How is the monthly payment worked out?', a: 'It uses the standard amortization formula: payment = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan amount, r the monthly interest rate and n the number of months. Banks in India call this the EMI.' },
+      { q: 'What does an extra payment do?', a: 'Every extra amount goes straight to the balance, so you pay less interest and finish sooner. The calculator shows how many years earlier you finish and how much interest you save.' },
+      { q: 'Does this include fees or insurance?', a: 'No. It shows the loan payment only. Add any processing fees, insurance or taxes your lender charges separately.' },
+    ],
+    related: ['mortgage-calculator', 'compound-interest-calculator', 'percentage-calculator'],
+  },
+  {
+    slug: 'mortgage-calculator',
+    name: 'Mortgage Calculator',
+    category: 'shopping-money',
+    icon: 'House',
+    popular: true,
+    added: '2026-12-10',
+    short: 'Monthly mortgage payment with your down payment.',
+    title: 'Mortgage Calculator – Monthly Payment, Down Payment & Interest',
+    description:
+      'Free mortgage calculator. Enter the home price, down payment, interest rate and amortization period to see your monthly payment, total interest and how extra payments help.',
+    keywords: ['mortgage', 'mortgage calculator', 'home loan', 'house', 'down payment', 'monthly payment', 'amortization', 'interest rate', 'mortgage payment', 'buy a house', 'home'],
+    intro:
+      'Work out your monthly mortgage payment in seconds. Enter the home price and your down payment, add the interest rate and amortization period, and see the total interest and a year-by-year breakdown.',
+    howTo: [
+      'Choose your currency and enter the home price.',
+      'Enter your down payment as a percentage.',
+      'Enter the interest rate and how many years you will take to repay.',
+      'See your monthly payment, total interest and yearly balance.',
+    ],
+    faqs: [
+      { q: 'What is an amortization period?', a: 'It is the total number of years it takes to pay off the mortgage. 25 years is common in Canada and 30 years in the US. A shorter period means higher payments but much less interest.' },
+      { q: 'Does this include property tax and insurance?', a: 'No. It shows principal and interest only. Property tax, home insurance and mortgage default insurance (such as CMHC in Canada or PMI in the US) are extra.' },
+      { q: 'Is interest calculated the same way in every country?', a: 'This tool compounds interest monthly, the most common method. Canadian fixed-rate mortgages compound twice a year by law, which makes the real payment slightly lower than shown, usually by less than 1%.' },
+    ],
+    related: ['loan-calculator', 'compound-interest-calculator', 'moving-checklist'],
+  },
+  {
+    slug: 'compound-interest-calculator',
+    name: 'Compound Interest Calculator',
+    category: 'shopping-money',
+    icon: 'PiggyBank',
+    popular: false,
+    added: '2026-12-10',
+    short: 'See how your savings grow with interest over time.',
+    title: 'Compound Interest Calculator – Savings & Investment Growth',
+    description:
+      'Free compound interest calculator. Enter a starting amount, monthly deposits, interest rate and years to see how much your savings or investments could grow, with a year-by-year chart.',
+    keywords: ['compound interest', 'savings', 'investment', 'interest calculator', 'savings calculator', 'sip', 'sip calculator', 'grow money', 'retirement', 'deposit', 'returns', 'fd', 'invest'],
+    intro:
+      'Small amounts add up. See how a starting sum and regular monthly deposits grow when interest earns interest. It works for savings accounts, deposits, and long-term investing plans like a SIP.',
+    howTo: [
+      'Enter your starting amount and how much you add each month.',
+      'Enter the yearly interest rate or expected return.',
+      'Choose how many years, and how often interest is added.',
+      'See the final balance, how much is interest, and a yearly chart.',
+    ],
+    faqs: [
+      { q: 'What is compound interest?', a: 'It is interest earned on both your deposits and the interest already added. Over many years it makes savings grow much faster than simple interest.' },
+      { q: 'Can I use this as a SIP calculator?', a: 'Yes. Leave the starting amount at 0, enter your monthly SIP as the monthly deposit and your expected yearly return as the rate. Real returns from investments go up and down, so treat the result as an estimate.' },
+      { q: 'Does it include tax or inflation?', a: 'No. Taxes on interest and the effect of inflation are not included.' },
+    ],
+    related: ['loan-calculator', 'mortgage-calculator', 'percentage-calculator'],
+  },
+  {
+    slug: 'percentage-calculator',
+    name: 'Percentage Calculator',
+    category: 'daily-life',
+    icon: 'BadgePercent',
+    popular: true,
+    added: '2026-12-10',
+    short: 'Percent of a number, percent change and more.',
+    title: 'Percentage Calculator – Percent of, Percent Change & Increase',
+    description:
+      'Free percentage calculator. Find X% of a number, what percent one number is of another, the percentage change between two numbers, and increase or decrease by a percentage.',
+    keywords: ['percentage', 'percent', 'percentage calculator', 'percent of', 'percent change', 'percentage increase', 'percentage decrease', 'what percent', 'how to calculate percentage', 'marks', '%'],
+    intro:
+      'Four everyday percentage questions in one place: what is 20% of 150, what percent is 30 of 150, how much did a price go up, and what is a number plus or minus a percentage. Answers appear as you type.',
+    howTo: [
+      'Pick the question that matches yours.',
+      'Type the two numbers in that row.',
+      'The answer appears right below.',
+    ],
+    faqs: [
+      { q: 'How do I calculate a percentage of a number?', a: 'Multiply the number by the percentage and divide by 100. For example, 20% of 150 is 150 × 20 ÷ 100 = 30.' },
+      { q: 'How do I work out a percentage change?', a: 'Subtract the old value from the new value, divide by the old value, and multiply by 100. Going from 80 to 100 is (100 − 80) ÷ 80 × 100 = 25% more.' },
+      { q: 'How do I find my exam percentage?', a: 'Use "X is what percent of Y". Enter the marks you got as X and the total marks as Y. 45 out of 60 is 75%.' },
+    ],
+    related: ['discount-calculator', 'tip-calculator', 'unit-converter'],
+  },
+  {
+    slug: 'unit-converter',
+    name: 'Unit Converter',
+    category: 'daily-life',
+    icon: 'Ruler',
+    popular: true,
+    added: '2026-12-10',
+    short: 'cm to inches, kg to lbs, cups to ml and more.',
+    title: 'Unit Converter – cm to Inches, kg to lbs, °C to °F, Cups to ml',
+    description:
+      'Free unit converter for length, weight, cooking measures, temperature, area and speed. Convert cm to inches, kg to lbs, cups to ml, Celsius to Fahrenheit and more, metric and imperial.',
+    keywords: ['unit converter', 'convert', 'conversion', 'cm to inches', 'inches to cm', 'kg to lbs', 'lbs to kg', 'celsius to fahrenheit', 'fahrenheit', 'cups to ml', 'ounces', 'grams', 'feet', 'metres', 'miles', 'km', 'metric', 'imperial', 'measurement', 'tablespoon', 'teaspoon'],
+    intro:
+      'Switch between metric and imperial in a tap. Length, weight, cooking measures, temperature, area and speed are all here, and every answer also shows the value in all the other units.',
+    howTo: [
+      'Choose what you are converting, such as length or weight.',
+      'Type a number and pick the units to convert from and to.',
+      'Tap the swap button to reverse the conversion.',
+      'See the answer, plus the same value in every other unit.',
+    ],
+    faqs: [
+      { q: 'How many centimetres are in an inch?', a: 'Exactly 2.54 cm. To turn centimetres into inches, divide by 2.54.' },
+      { q: 'How do I convert kg to pounds?', a: 'Multiply by 2.2046. For example, 70 kg is about 154.3 lb.' },
+      { q: 'How do I convert Celsius to Fahrenheit?', a: 'Multiply by 9, divide by 5, then add 32. So 20 °C is 68 °F.' },
+      { q: 'Which cup size does this use?', a: 'US cups (236.6 ml) by default, and there is a metric cup (250 ml) option, which is used in Canada, Australia and the UK.' },
+    ],
+    related: ['percentage-calculator', 'paint-calculator', 'currency-converter'],
+  },
+  {
+    slug: 'timer',
+    name: 'Online Timer',
+    category: 'time-dates',
+    icon: 'AlarmClock',
+    popular: true,
+    added: '2026-12-10',
+    short: 'A simple countdown timer with an alarm.',
+    title: 'Online Timer – Free Countdown Timer with Alarm',
+    description:
+      'Free online timer. Set minutes or hours, start, pause and get an alarm when time is up. Quick buttons for 1, 5, 10, 25 and 60 minutes. Works on phone and computer.',
+    keywords: ['timer', 'online timer', 'countdown timer', 'set a timer', 'alarm', '5 minute timer', '10 minute timer', '1 minute timer', 'kitchen timer', 'study timer', 'pomodoro', 'minutes', 'countdown'],
+    intro:
+      'Set a timer in one tap. Pick a quick time or type your own, start it, and an alarm sounds when time is up. The time also shows in the browser tab so you can keep working in another tab.',
+    howTo: [
+      'Tap a quick time, or type hours, minutes and seconds.',
+      'Press Start.',
+      'Pause or reset whenever you like.',
+      'An alarm sounds and the screen says "Time’s up!" when it ends.',
+    ],
+    faqs: [
+      { q: 'Will the alarm work if I switch tabs?', a: 'Yes. The timer keeps counting in the background and the remaining time shows in the tab title. Keep the tab open and your sound on.' },
+      { q: 'Can I use it for the Pomodoro technique?', a: 'Yes. Use the 25 minute button for focus time and the 5 minute button for breaks.' },
+      { q: 'What is the longest timer I can set?', a: 'Up to 99 hours, 59 minutes and 59 seconds.' },
+    ],
+    related: ['stopwatch', 'countdown-calculator', 'working-hours-calculator'],
+  },
+  {
+    slug: 'stopwatch',
+    name: 'Stopwatch',
+    category: 'time-dates',
+    icon: 'Timer',
+    popular: false,
+    added: '2026-12-10',
+    short: 'Start, stop and time laps to the hundredth.',
+    title: 'Online Stopwatch – Free Stopwatch with Laps',
+    description:
+      'Free online stopwatch with lap times. Start, stop and resume, record laps, and see your fastest and slowest lap. Accurate to a hundredth of a second.',
+    keywords: ['stopwatch', 'stop watch', 'online stopwatch', 'lap timer', 'laps', 'time', 'running', 'chronometer', 'seconds', 'count up'],
+    intro:
+      'A clean, accurate stopwatch for workouts, races, cooking or games. Record laps to compare splits, with your fastest and slowest lap highlighted.',
+    howTo: [
+      'Press Start.',
+      'Press Lap to record a split while it runs.',
+      'Press Stop to pause, then Resume or Reset.',
+      'Copy your times to share or keep them.',
+    ],
+    faqs: [
+      { q: 'How accurate is it?', a: 'It uses your device’s clock and shows hundredths of a second. It stays accurate even if you switch tabs, because it measures real elapsed time.' },
+      { q: 'Are my lap times saved?', a: 'No. They disappear when you reset or close the page. Use Copy times to keep them.' },
+    ],
+    related: ['timer', 'working-hours-calculator', 'countdown-calculator'],
+  },
+  {
+    slug: 'qr-code-generator',
+    name: 'QR Code Generator',
+    category: 'files-images',
+    icon: 'QrCode',
+    popular: true,
+    added: '2026-12-10',
+    short: 'Free QR codes for links, Wi-Fi and more. No sign-up.',
+    title: 'QR Code Generator – Free, No Sign-up, Never Expires',
+    description:
+      'Free QR code generator for website links, Wi-Fi, text, email and phone numbers. Download as PNG or SVG. No sign-up, no watermark, and the codes never expire.',
+    keywords: ['qr code', 'qr code generator', 'qr', 'make a qr code', 'create qr code', 'wifi qr code', 'qr generator', 'free qr code', 'barcode', 'link to qr'],
+    intro:
+      'Make a QR code for a link, your Wi-Fi, a message, an email or a phone number. It is made right in your browser, so there is no sign-up, no tracking link in between, and it never expires.',
+    howTo: [
+      'Choose what the QR code is for, such as a website link or Wi-Fi.',
+      'Fill in the details.',
+      'Pick a colour if you like.',
+      'Download it as PNG for sharing or SVG for printing.',
+    ],
+    faqs: [
+      { q: 'Do these QR codes expire?', a: 'No. The link or text is stored inside the code itself, not on a server, so it works forever.' },
+      { q: 'Can people scan my Wi-Fi QR code to join?', a: 'Yes. Most phone cameras offer to join the network straight away. Anyone who can see the code can join, so only show it to people you trust.' },
+      { q: 'PNG or SVG?', a: 'PNG works everywhere for sharing. SVG stays sharp at any size, so it is best for print and design.' },
+    ],
+    related: ['password-generator', 'image-compressor', 'unit-converter'],
+  },
+  {
+    slug: 'password-generator',
+    name: 'Password Generator',
+    category: 'work-productivity',
+    icon: 'KeyRound',
+    popular: false,
+    added: '2026-12-10',
+    short: 'Strong random passwords, made on your device.',
+    title: 'Password Generator – Strong, Random & Secure Passwords',
+    description:
+      'Free strong password generator. Choose the length and characters and get a secure random password made on your own device. Nothing is sent or saved.',
+    keywords: ['password', 'password generator', 'strong password', 'random password', 'secure password', 'generate password', 'passphrase', 'security'],
+    intro:
+      'Get a strong, random password in one click. It is created by your browser’s secure random generator and never leaves your device.',
+    howTo: [
+      'Choose the length with the slider.',
+      'Tick the kinds of characters you want.',
+      'Copy the password, or click New password for another.',
+    ],
+    faqs: [
+      { q: 'Is it safe to use an online password generator?', a: 'This one makes passwords on your own device with the browser’s cryptographic random generator. Nothing is sent over the internet or stored.' },
+      { q: 'How long should my password be?', a: 'At least 12 characters, and 16 or more for important accounts like email and banking. Length matters more than symbols.' },
+      { q: 'How do I remember all these passwords?', a: 'Use a password manager, such as the one built into your phone or browser. It remembers them for you, so every account can have its own strong password.' },
+    ],
+    related: ['qr-code-generator', 'working-hours-calculator', 'unit-converter'],
+  },
 ];
 
 // Only tools that have a working component are shown on the site.

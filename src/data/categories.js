@@ -6,7 +6,7 @@ export const categories = [
     ink: '#0b2a20',
     name: 'Shopping & Money',
     icon: 'ShoppingCart',
-    description: 'Work out discounts, compare prices, tip fairly and split bills.',
+    description: 'Discounts, currency, loans, mortgages and savings, worked out in seconds.',
   },
   {
     slug: 'home-household',
@@ -34,7 +34,7 @@ export const categories = [
   },
   {
     slug: 'work-productivity',
-    color: '#228be6',
+    color: '#1971c2',
     ink: '#ffffff',
     name: 'Work & Productivity',
     icon: 'Briefcase',
@@ -50,7 +50,7 @@ export const categories = [
   },
   {
     slug: 'files-images',
-    color: '#e64980',
+    color: '#d6336c',
     ink: '#ffffff',
     name: 'Files & Images',
     icon: 'Image',

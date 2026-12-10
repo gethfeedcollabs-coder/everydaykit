@@ -3886,3 +3886,9 @@ a.big-card:hover .pv > * {
   padding: 0 24px;
   font-size: 1.02rem;
 }
+
+.section__head h2 svg {
+  vertical-align: -3px;
+  margin-right: 4px;
+  color: var(--accent, currentColor);
+}

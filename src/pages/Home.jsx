@@ -1,9 +1,10 @@
-import { ArrowRight, CloudOff, History, Lock, Star, UserX, WifiOff } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, CloudOff, History, Lock, Star, TrendingUp, UserX, WifiOff } from 'lucide-react';
 import SearchCombobox from '../components/SearchCombobox.jsx';
 import { BigToolCard, ToolGrid, ToolRow } from '../components/Cards.jsx';
 import AdSlot from '../components/AdSlot.jsx';
 import { categoryStyle } from '../data/categories.js';
-import { getTool, popularTools, rankedCategories, tools, toolsInCategory } from '../data/tools.js';
+import { getTool, popularTools, rankedCategories, tools, toolsInCategory, trendingTools } from '../data/tools.js';
 import QuickAnswer from '../components/QuickAnswer.jsx';
 import CoffeeButton, { coffeeUrl } from '../components/CoffeeButton.jsx';
 import { Icon } from '../lib/icons.jsx';
@@ -12,10 +13,10 @@ import { clearRecent, useMyTools } from '../lib/myTools.js';
 
 // Shortcuts under the search box: the most-searched everyday tools.
 const QUICK = [
-  ['mortgage-calculator', 'Mortgage payment'],
   ['timer', 'Set a timer'],
+  ['bmi-calculator', 'Check my BMI'],
+  ['mortgage-calculator', 'Mortgage payment'],
   ['currency-converter', 'Convert currency'],
-  ['calorie-calculator', 'Daily calories'],
 ];
 
 const FAQ = [
@@ -29,7 +30,7 @@ const FAQ = [
   },
   {
     q: 'Which tools are most popular?',
-    a: 'Tools are listed by how often people search for them. The mortgage calculator, timer, calorie calculator and currency converter are the most searched, followed by loan, savings, QR code and password tools.',
+    a: 'Tools are listed by how often people search for them. The timer, BMI calculator, stopwatch and mortgage calculator are searched most worldwide, followed by the currency converter, image compressor, QR code maker and calorie calculator. The “Trending this month” list changes with the seasons.',
   },
   {
     q: 'Do the tools work in my country?',
@@ -44,6 +45,9 @@ const FAQ = [
     a: 'Please do. Use the Suggest a Tool page and tell us what everyday problem you would like solved.',
   },
 ];
+
+const BUILD_MONTH = typeof __BUILD_MONTH__ === 'number' ? __BUILD_MONTH__ : new Date().getMonth();
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -73,6 +77,11 @@ function MyToolsPanel({ title, icon, slugs, loaded, empty, action }) {
 export default function Home() {
   const { favorites, recent, loaded } = useMyTools();
   const withTools = rankedCategories().filter((c) => toolsInCategory(c.slug).length > 0);
+  // The pre-built page shows the build month; the visitor's own month is used once the page loads.
+  const [month, setMonth] = useState(BUILD_MONTH);
+  useEffect(() => setMonth(new Date().getMonth()), []);
+  const top = popularTools();
+  const trending = trendingTools(month);
 
   return (
     <div className="container home">
@@ -121,6 +130,25 @@ export default function Home() {
           ])}
         </div>
 
+        <section className="section" aria-labelledby="popular-heading">
+          <div className="section__head">
+            <h2 id="popular-heading">Most searched tools</h2>
+            <Link to="/tools/" className="section__more">
+              All tools <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <ToolGrid tools={top} showCategory />
+        </section>
+
+        <section className="section" aria-labelledby="trending-heading">
+          <div className="section__head">
+            <h2 id="trending-heading">
+              <TrendingUp size={20} aria-hidden="true" /> Trending in {MONTHS[month]}
+            </h2>
+          </div>
+          <ToolGrid tools={trending} showCategory />
+        </section>
+
         <div className="panels">
           <MyToolsPanel
             title="Your tools"
@@ -143,15 +171,6 @@ export default function Home() {
           />
         </div>
 
-        <section className="section" aria-labelledby="popular-heading">
-          <div className="section__head">
-            <h2 id="popular-heading">Most searched tools</h2>
-            <Link to="/tools/" className="section__more">
-              All tools <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-          <ToolGrid tools={popularTools().slice(0, 8)} />
-        </section>
 
         <AdSlot name="home-mid" />
 

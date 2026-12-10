@@ -1030,42 +1030,63 @@ export const allTools = [
   },
 ];
 
-// How many people search for each tool on Google every month (US, Semrush, Oct 2026).
+// How many people search Google for each tool every month: the average of the last 12 months, worldwide.
+// Source: Google Ads keyword data as shown on rankhero.com (Nov 2025 to Oct 2026), checked Dec 2026.
 // Tools are listed most-searched first everywhere on the site.
-// Figures marked "est." have no public number yet and are our best estimate. Update them any time.
+// "US" means only a US figure was available (Semrush, Oct 2026), so the worldwide number is likely higher.
+// "est." means there is no public number yet and this is our best estimate. Update them any time.
 export const MONTHLY_SEARCHES = {
-  'mortgage-calculator': 5000000,
-  timer: 4090000,
-  'calorie-calculator': 3350000,
-  'currency-converter': 3350000,
-  'loan-calculator': 2740000,
-  'compound-interest-calculator': 2740000,
-  'qr-code-generator': 2740000,
-  'password-generator': 2240000,
-  'tip-calculator': 1830000,
-  stopwatch: 1830000,
-  'percentage-calculator': 1600000, // est. (top percentage site gets 1.6M visits a month)
-  'unit-converter': 1500000, // "cm to inches" alone
-  'countdown-calculator': 1500000, // "how many days until christmas"
-  'age-calculator': 1220000,
-  'bmi-calculator': 1000000, // est.
-  'working-hours-calculator': 715000, // "time calculator" + "hours calculator"
+  timer: 10700000, // "timer"
+  'bmi-calculator': 7600000,
+  stopwatch: 4500000,
+  'mortgage-calculator': 3800000,
+  'currency-converter': 3350000, // US
+  'image-compressor': 2750000, // "image compressor" + "compress image"
+  'qr-code-generator': 2740000, // US
+  'calorie-calculator': 2200000,
+  'compound-interest-calculator': 1850000,
+  'percentage-calculator': 1850000,
+  'loan-calculator': 1650000,
+  'age-calculator': 1450000, // US "age calculator" + worldwide "age calculator by date of birth"
+  'unit-converter': 1500000, // US, "cm to inches" alone
+  'countdown-calculator': 1500000, // US, "how many days until christmas" (peaks Nov and Dec)
+  'working-hours-calculator': 1400000, // "time calculator"
+  'password-generator': 1130000,
+  'tip-calculator': 720000,
   'date-difference-calculator': 450000, // est.
-  'protein-calculator': 300000, // est.
-  'discount-calculator': 300000, // est.
-  'image-compressor': 200000, // est.
-  'paint-calculator': 120000, // est.
+  'protein-calculator': 220000,
+  'discount-calculator': 100000,
   'water-intake-calculator': 100000, // est.
   'bill-splitter': 100000, // est.
-  'electricity-cost-calculator': 90000, // est.
+  'paint-calculator': 66000,
   'unit-price-comparison': 60000, // est.
   'weight-loss-tracker': 50000, // est.
   'moving-checklist': 40000, // est.
   'trip-budget-calculator': 20000, // est.
+  'electricity-cost-calculator': 10500,
   'return-deadline-calculator': 10000, // est.
   'expiry-date-tracker': 10000, // est.
 };
 export const searches = (slug) => MONTHLY_SEARCHES[slug] || 0;
+
+// Tools people search for more than usual in each month (0 = January), from the same
+// month-by-month Google data plus well-known seasons (New Year goals, spring home buying,
+// holiday shopping and travel). Shown as "Trending this month" on the homepage.
+export const TRENDING_BY_MONTH = [
+  ['calorie-calculator', 'weight-loss-tracker', 'bmi-calculator', 'protein-calculator'], // Jan: New Year goals
+  ['paint-calculator', 'calorie-calculator', 'mortgage-calculator', 'tip-calculator'], // Feb
+  ['mortgage-calculator', 'paint-calculator', 'loan-calculator', 'qr-code-generator'], // Mar: home buying starts
+  ['compound-interest-calculator', 'mortgage-calculator', 'calorie-calculator', 'protein-calculator'], // Apr
+  ['percentage-calculator', 'loan-calculator', 'compound-interest-calculator', 'protein-calculator'], // May
+  ['protein-calculator', 'image-compressor', 'trip-budget-calculator', 'currency-converter'], // Jun: summer travel
+  ['currency-converter', 'trip-budget-calculator', 'protein-calculator', 'image-compressor'], // Jul
+  ['currency-converter', 'percentage-calculator', 'age-calculator', 'trip-budget-calculator'], // Aug: back to school
+  ['password-generator', 'age-calculator', 'tip-calculator', 'compound-interest-calculator'], // Sep
+  ['age-calculator', 'countdown-calculator', 'password-generator', 'percentage-calculator'], // Oct
+  ['discount-calculator', 'countdown-calculator', 'tip-calculator', 'bill-splitter'], // Nov: Black Friday, Thanksgiving
+  ['countdown-calculator', 'currency-converter', 'discount-calculator', 'image-compressor'], // Dec: holidays
+];
+export const trendingTools = (month) => (TRENDING_BY_MONTH[month] || []).map((s) => getTool(s)).filter(Boolean);
 
 // Only tools that have a working component are shown on the site, most-searched first.
 export const tools = allTools
